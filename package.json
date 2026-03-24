@@ -1,0 +1,58 @@
+{
+  "name": "lp-08",
+  "version": "1.0.0",
+  "description": "Lastni projekt pri predmetu **Spletno programiranje** v študijskem letu **2025/2026**.",
+  "main": "./bin/www.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "sh -c 'command -v husky >/dev/null 2>&1 && husky || echo \"husky skipped\"'",
+    "start": "node --enable-source-maps ./bin/www.js",
+    "dev": "nodemon ./bin/www.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.4",
+    "nodemon": "^3.1.11",
+    "prettier": "^3.6.2"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,html,css,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.29.1",
+    "@langchain/community": "^1.1.1",
+    "@langchain/core": "^1.1.8",
+    "@langchain/openai": "^1.2.0",
+    "@langchain/textsplitters": "^1.0.1",
+    "@supabase/supabase-js": "^2.89.0",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.8",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "ethers": "^6.16.0",
+    "express": "^5.1.0",
+    "http-errors": "^2.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "langchain": "^1.2.3",
+    "mongoose": "^8.20.0",
+    "multer": "^2.0.2",
+    "node-cache": "^5.1.2",
+    "openai": "^6.15.0",
+    "resend": "^6.5.0",
+    "socket.io": "^4.8.1",
+    "stripe": "^20.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

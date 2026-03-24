@@ -1,0 +1,165 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Upravljanje kontaktnih obrazcev</h2>
+
+      @if (error && !loading) {
+        <div class="alert alert-danger">{{ error }}</div>
+      }
+
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Seznam kontaktnih obrazcev</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="searchContacts()"
+                class="form-control"
+                placeholder="Išči po imenu ali emailu..."
+              />
+              <select class="form-select" [(ngModel)]="statusFilter" (change)="searchContacts()">
+                <option value="">Vsi statusi</option>
+                <option value="new">Novo</option>
+                <option value="in-progress">V obdelavi</option>
+                <option value="resolved">Rešeno</option>
+              </select>
+              <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+            </div>
+          </div>
+        </div>
+
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Ime</th>
+                  <th>E-pošta</th>
+                  <th>Zadeva</th>
+                  <th>Status</th>
+                  <th>Datum</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (contacts.length === 0) {
+                  <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                      Ni kontaktnih obrazcev za prikaz
+                    </td>
+                  </tr>
+                }
+                @for (contact of contacts; track contact._id) {
+                  <tr>
+                    <td>{{ contact.name }}</td>
+                    <td>{{ contact.email }}</td>
+                    <td>{{ contact.subject | truncate: 40 }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusBadgeClass(contact.status)">
+                        {{ getStatusText(contact.status) }}
+                      </span>
+                    </td>
+                    <td>{{ contact.createdAt | dateFormat }}</td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        @if (contact.status !== 'resolved') {
+                          <button
+                            class="btn btn-outline-success"
+                            (click)="updateStatus(contact._id, 'resolved')"
+                            title="Označi kot rešeno"
+                          >
+                            ✓
+                          </button>
+                        }
+                        @if (contact.status === 'new') {
+                          <button
+                            class="btn btn-outline-warning"
+                            (click)="updateStatus(contact._id, 'in-progress')"
+                            title="Začni obdelavo"
+                          >
+                            ⏳
+                          </button>
+                        }
+                        <button
+                          class="btn btn-outline-primary"
+                          (click)="viewMessage(contact)"
+                          title="Poglej sporočilo"
+                        >
+                          👁
+                        </button>
+                        <button
+                          class="btn btn-outline-danger"
+                          (click)="deleteContact(contact._id)"
+                          title="Izbriši"
+                        >
+                          🗑
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalContacts"
+            [itemLabel]="'kontaktnih obrazcev'"
+            [ariaLabel]="'Strani kontaktov'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+
+      <!-- Message Modal -->
+      @if (selectedContact) {
+        <div class="modal fade show d-block" style="background-color: rgba(0, 0, 0, 0.5)">
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">{{ selectedContact.subject }}</h5>
+                <button type="button" class="btn-close" (click)="closeModal()"></button>
+              </div>
+              <div class="modal-body">
+                <p><strong>Od:</strong> {{ selectedContact.name }} ({{ selectedContact.email }})</p>
+                <p><strong>Datum:</strong> {{ selectedContact.createdAt | dateFormat }}</p>
+                <p>
+                  <strong>Status:</strong>
+                  <span class="badge" [ngClass]="getStatusBadgeClass(selectedContact.status)">
+                    {{ getStatusText(selectedContact.status) }}
+                  </span>
+                </p>
+                <hr />
+                <p class="text-pre-wrap">{{ selectedContact.message }}</p>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="closeModal()">Zapri</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </section>
+  </div>
+</main>

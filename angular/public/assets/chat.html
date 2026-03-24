@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - klepet</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light flex-grow-1">
+    <!-- HEADER v partialu -->
+    <header>
+      <nav class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">Koncerti.net - Improved</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba aranžmajev</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba vstopnic</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Priljubljeni</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moje vstopnice</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moj profil</a></li>
+              <li class="nav-item">
+                <a class="nav-link text-primary" href="login.html">Prijavi se</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg">
+              <div
+                class="card-header bg-danger text-white d-flex justify-content-between align-items-center"
+              >
+                <h5 class="mb-0">
+                  Vse to dinamično torej kateri klepe je kateri uporabnik je, ter zgodovina klepeta
+                </h5>
+              </div>
+              <div
+                class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+              >
+                <h5 class="mb-0">💬 Klepet — Metallica Ljubljana 2025</h5>
+                <small>Prijavljeni kot: <strong>Maja</strong></small>
+              </div>
+
+              <div class="chat-body card-body chat-window">
+                <!-- Primeri sporočila levo -->
+                <div class="row mb-3">
+                  <div class="col-11 col-sm-9 col-md-8">
+                    <div class="p-2 rounded bg-secondary text-white text-break">
+                      <strong>Tine:</strong> Test za chat
+                      skdfnalkdfnaskljfnasjknfakjsdnfjkasnfdjkasnfkjansfkjnasdkjfdnasdkjfnasdkjn
+                      <small class="d-block text-end text-light">14:11</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Primeri sporočila desno -->
+                <div class="row mb-3">
+                  <div class="col-11 col-sm-9 col-md-8 ms-auto">
+                    <div class="p-2 rounded bg-primary text-white text-break">
+                      Test za chat
+                      skdfnalkdfnaskljfnasjknfakjsdnfjfnasjknfakjsdnffnasjknfakjsdnffnasjknfakjsdnffnasjknfakjsdnfkasnfdjkasnfkjansfkjnasdkjfdnasdkjfnasdkjn
+                      fkjansfkjnasdkjfdnasdkjfnasdkjn fkjansfkjnasdkjfdnasdkjfnasdkjn
+                      <small class="d-block text-end text-light">14:12</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Primeri sporočila levo -->
+                <div class="row mb-3">
+                  <div class="col-11 col-sm-9 col-md-8">
+                    <div class="p-2 rounded bg-secondary text-white text-break">
+                      <strong>Tine:</strong> Test za chat
+                      skdfnalkdfnaskljfnasjknfakjsdnfjkasnfdjkasnfkjansfkjnasdkjfdnasdkjfnasdkjn
+                      <small class="d-block text-end text-light">14:11</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Primeri sporočila levo -->
+                <div class="row mb-3">
+                  <div class="col-11 col-sm-9 col-md-8">
+                    <div class="p-2 rounded bg-secondary text-white text-break">
+                      <strong>Tine:</strong> Test za chat
+                      skdfnalkdfnaskljfnasjknfakjsdnfjkasnfdjkasnfkjansfkjnasdkjfdnasdkjfnasdkjn
+                      <small class="d-block text-end text-light">14:11</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Primeri sporočila levo -->
+                <div class="row mb-3">
+                  <div class="col-11 col-sm-9 col-md-8">
+                    <div class="p-2 rounded bg-secondary text-white text-break">
+                      <strong>Tine:</strong> Test za chat
+                      skdfnalkdfnaskljfnasjknfakjsdnfjkasnfdjkasnfkjansfkjnasdkjfdnasdkjfnasdkj
+                      <small class="d-block text-end text-light">14:11</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--input za chat-->
+              <div class="card-footer bg-light position-relative bottom-0 start-0 w-100 border-top">
+                <form id="chatForm" class="d-flex align-items-center">
+                  <input
+                    type="text"
+                    id="messageInput"
+                    class="form-control me-2"
+                    placeholder="Napiši sporočilo..."
+                    required
+                  />
+                  <button type="submit" class="btn btn-primary">Pošlji</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-5">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

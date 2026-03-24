@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Registracija</title>
+  </head>
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+              <h2 class="text-center mb-4">Registracija</h2>
+
+              <form id="registerForm" autocomplete="off" novalidate>
+                <!-- Ime -->
+                <div class="mb-3">
+                  <label for="firstName" class="form-label">Ime</label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    class="form-control"
+                    placeholder="Vnesite svoje ime"
+                    required
+                  />
+                </div>
+
+                <!-- Priimek -->
+                <div class="mb-3">
+                  <label for="lastName" class="form-label">Priimek</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    class="form-control"
+                    placeholder="Vnesite svoj priimek"
+                    required
+                  />
+                </div>
+
+                <!-- Uporabniško ime -->
+                <div class="mb-3">
+                  <label for="username" class="form-label">Uporabniško ime</label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Izberite uporabniško ime"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label for="email" class="form-label">E-mail naslov</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="primeremail.com"
+                    required
+                  />
+                </div>
+
+                <!-- Geslo -->
+                <div class="mb-3">
+                  <label for="password" class="form-label">Geslo</label>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Vnesite geslo"
+                    minlength="8"
+                    required
+                  />
+                  <div class="form-text">Dolžine vsaj 8 znakov.</div>
+                </div>
+
+                <!-- Potrdi geslo -->
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label">Potrditev gesla</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    class="form-control"
+                    placeholder="Ponovno vnesite geslo"
+                    required
+                  />
+                </div>
+
+                <!-- Ethereum / Blockchain denarnica -->
+                <div class="mb-3">
+                  <label for="walletAddress" class="form-label"
+                    >Naslov blockchain denarnice (Ethereum)</label
+                  >
+                  <input
+                    type="text"
+                    id="walletAddress"
+                    name="walletAddress"
+                    class="form-control"
+                    placeholder="0x..."
+                    pattern="^0x[a-fA-F0-9]{40}$"
+                  />
+                  <div class="form-text">Uporablja se za plačila preko blockchaina.</div>
+                </div>
+
+                <!-- Obvestila -->
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="emailNotif" />
+                  <label class="form-check-label" for="emailNotif"
+                    >E-mail obvestila o novih koncertih</label
+                  >
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="favArtistNotif" />
+                  <label class="form-check-label" for="favArtistNotif"
+                    >Obvestila o najljubših izvajalcih</label
+                  >
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="notifOffers" />
+                  <label class="form-check-label" for="notifOffers"
+                    >Obvestila o posebnih ponudbah in popustih</label
+                  >
+                </div>
+                <div class="form-text mb-3">
+                  Nastavitve obvestil lahko kadarkoli spremeniš v svojem profilu.
+                </div>
+
+                <!-- Napake -->
+                <div id="errorMsg" class="alert alert-danger d-none" role="alert"></div>
+                <div id="successMsg" class="alert alert-success d-none" role="alert"></div>
+
+                <!-- Gumb za registracijo -->
+                <button type="submit" class="btn btn-primary w-100" id="registerBtn">
+                  Registriraj se
+                </button>
+              </form>
+
+              <div class="text-center mt-3">
+                <a href="login.html">Že imaš račun? Prijavi se</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Skrij prev napake/spročila
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+        errorMsg.classList.add('d-none');
+        successMsg.classList.add('d-none');
+
+        // Pridobi vrednosti iz forme
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const walletAddress = document.getElementById('walletAddress').value.trim();
+        const emailNotif = document.getElementById('emailNotif').checked;
+        const favArtistNotif = document.getElementById('favArtistNotif').checked;
+        const notifOffers = document.getElementById('notifOffers').checked;
+
+        // Validacija (geslo)
+        if (password.length < 8) {
+          errorMsg.textContent = 'Geslo mora imeti vsaj 8 znakov';
+          errorMsg.classList.remove('d-none');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          errorMsg.textContent = 'Gesli se ne ujemata';
+          errorMsg.classList.remove('d-none');
+          return;
+        }
+
+        // Validacija (wallet address)
+        if (walletAddress && !/^0x[a-fA-F0-9]{40}$/.test(walletAddress)) {
+          errorMsg.textContent = 'Neveljaven Ethereum naslov denarnice';
+          errorMsg.classList.remove('d-none');
+          return;
+        }
+
+        // Pripravi podatke za pošiljanje
+        const data = {
+          firstName,
+          lastName,
+          username,
+          email,
+          password,
+          walletAddress: walletAddress || null,
+          notifications: {
+            concerts: emailNotif,
+            artists: favArtistNotif,
+            promotions: notifOffers,
+          },
+        };
+
+        // Disable gumb med pošiljanjem
+        const btn = document.getElementById('registerBtn');
+        btn.disabled = true;
+        btn.textContent = 'Registracija v teku...';
+
+        try {
+          const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            // Uspešna registracija
+            successMsg.textContent = result.message;
+            successMsg.classList.remove('d-none');
+
+            // Shrani uporabniške podatke in JWT token v localStorage
+            localStorage.setItem('user', JSON.stringify(result.user));
+            if (result.token) {
+              localStorage.setItem('token', result.token);
+            }
+
+            // Počisti formo
+            document.getElementById('registerForm').reset();
+
+            // Preusmeri na login po 2 sekundah
+            setTimeout(() => {
+              window.location.href = 'login.html';
+            }, 2000);
+          } else {
+            // Napaka
+            errorMsg.textContent = result.message || 'Napaka pri registraciji';
+            errorMsg.classList.remove('d-none');
+            btn.disabled = false;
+            btn.textContent = 'Registriraj se';
+          }
+        } catch (error) {
+          console.error('Registration error:', error);
+          errorMsg.textContent = 'Napaka pri povezavi s strežnikom';
+          errorMsg.classList.remove('d-none');
+          btn.disabled = false;
+          btn.textContent = 'Registriraj se';
+        }
+      });
+    </script>
+  </body>
+</html>

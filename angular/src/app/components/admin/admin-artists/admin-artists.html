@@ -1,0 +1,100 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Upravljanje izvajalcev</h2>
+
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <span>Seznam izvajalcev</span>
+
+          <div class="input-bar input-group input-group-sm">
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (keyup.enter)="searchArtists()"
+              class="form-control"
+              placeholder="Išči izvajalca..."
+            />
+            <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+          </div>
+
+          <a routerLink="/admin/add-artist" class="btn btn-primary btn-sm">+ Dodaj izvajalca</a>
+        </div>
+
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Ime</th>
+                  <th>Žanr</th>
+                  <!--<th>Št. koncertov</th>-->
+                  <th>Sledilcev</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (artists.length === 0) {
+                  <tr>
+                    <td colspan="5" class="text-center text-muted py-4">Ni izvajalcev za prikaz</td>
+                  </tr>
+                }
+                @for (artist of artists; track artist._id) {
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img
+                          [src]="artist.image"
+                          alt="{{ artist.name }}"
+                          class="rounded-circle me-2"
+                          width="40"
+                          height="40"
+                          style="object-fit: cover"
+                          onerror="this.src='/img/default-artist.jpg'"
+                        />
+                        <strong>{{ artist.name }}</strong>
+                      </div>
+                    </td>
+                    <td>{{ artist.genre }}</td>
+                    <td>{{ artist.followerCount | numberFormat }}</td>
+                    <td>
+                      <button
+                        class="btn btn-outline-danger btn-sm"
+                        (click)="deleteArtist(artist._id)"
+                      >
+                        Izbriši
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalArtists"
+            [itemLabel]="'izvajalcev'"
+            [ariaLabel]="'Strani izvajalcev'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</main>

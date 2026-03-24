@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - podrobnosti koncerta</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <!-- HEADER v partialu -->
+    <header>
+      <nav class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">Koncerti.net - Improved</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba aranžmajev</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba vstopnic</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Priljubljeni</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moje vstopnice</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moj profil</a></li>
+              <li class="nav-item">
+                <a class="nav-link text-primary" href="login.html">Prijavi se</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container flex-grow-1 py-5">
+      <div class="card border-0 shadow-sm p-4" id="concertDetailContainer">
+        <!-- Loading spinner -->
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Nalaganje...</span>
+          </div>
+          <p class="text-muted mt-2">Nalaganje podatkov o koncertu...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-5">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script src="js/concert_detail.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<main class="flex-grow-1 d-flex min-vh-100 align-items-center justify-content-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="card shadow-lg">
+          <!-- Header z username iz JWT -->
+          <div
+            class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+          >
+            <button class="btn btn-sm btn-light" (click)="goBack()">Nazaj</button>
+            <h5 class="mb-0">💬 Klepet - {{ concertTitle }}</h5>
+            <small>
+              Prijavljeni kot: <strong>{{ currentUsername }}</strong>
+            </small>
+            <button class="btn btn-sm btn-light" (click)="loadMessages()">🔄 Osveži</button>
+          </div>
+
+          <!-- Error -->
+          @if (error) {
+            <div class="alert alert-danger m-3">
+              {{ error }}
+            </div>
+          }
+
+          <!-- Chat body -->
+          <div
+            class="chat-body card-body chat-window"
+            style="max-height: 500px; overflow-y: auto"
+            (scroll)="onScroll($event)"
+          >
+            <!-- Loading -->
+            @if (loading) {
+              <div class="text-center p-4">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Nalagam...</span>
+                </div>
+              </div>
+            }
+
+            <!-- Loading older messages -->
+            @if (loadingOlder) {
+              <div class="text-center p-2">
+                <div class="spinner-border spinner-border-sm text-secondary" role="status">
+                  <span class="visually-hidden">Nalagam starejša sporočila...</span>
+                </div>
+              </div>
+            }
+
+            <!-- No more messages -->
+            @if (noMoreMessages && !loadingOlder) {
+              <div class="text-center text-muted small mb-2">Ni več starejših sporočil</div>
+            }
+
+            <!-- Empty state -->
+            @if (messages.length === 0 && !loading) {
+              <div class="text-center text-muted">Še ni sporočil. Začnite pogovor!</div>
+            }
+
+            <!-- Messages -->
+            @for (msg of messages; track msg._id) {
+              <div class="row mb-3">
+                <!-- Left message (other users) -->
+                @if (!isMyMessage(msg)) {
+                  <div class="col-11 col-sm-9 col-md-8">
+                    <div class="p-2 rounded bg-light border">
+                      <div class="d-flex align-items-center mb-1">
+                        <strong class="text-primary">{{ msg.username }}</strong>
+                      </div>
+                      <div class="text-break">{{ msg.message }}</div>
+                      <small class="d-block text-end text-muted">
+                        {{ msg.timestamp | date: 'short' }}
+                      </small>
+                    </div>
+                  </div>
+                }
+
+                <!-- Right message (my messages) -->
+                @if (isMyMessage(msg)) {
+                  <div class="col-11 col-sm-9 col-md-8 ms-auto">
+                    <div class="p-2 rounded bg-primary text-white">
+                      <div class="text-break">{{ msg.message }}</div>
+                      <div class="d-flex justify-content-between align-items-center mt-1">
+                        <small class="opacity-75">
+                          {{ msg.timestamp | date: 'short' }}
+                        </small>
+                        <button
+                          class="btn btn-sm btn-outline-light ms-2"
+                          (click)="deleteMessage(msg._id)"
+                          title="Izbriši sporočilo"
+                        >
+                          🗑️
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Input za chat -->
+          <div class="card-footer bg-light">
+            <form (ngSubmit)="sendMessage()" class="d-flex align-items-center">
+              <input
+                type="text"
+                [(ngModel)]="newMessage"
+                name="message"
+                class="form-control me-2"
+                placeholder="Napiši sporočilo..."
+                [disabled]="loading"
+                maxlength="500"
+              />
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="!newMessage.trim() || loading"
+              >
+                Pošlji
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

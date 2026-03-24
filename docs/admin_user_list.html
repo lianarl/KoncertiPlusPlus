@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin - upravljanje uporabnikov</title>
+  </head>
+
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+        <a href="admin_dashboard.html" class="btn btn-outline-primary btn-sm">Nazaj na dashboard</a>
+      </div>
+    </header>
+
+    <main class="container flex-grow-1 mt-5 mb-5">
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Upravljanje uporabnikov</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                id="userSearch"
+                class="form-control"
+                placeholder="Išči uporabnika..."
+              />
+              <button class="btn btn-outline-secondary" id="clearUserSearch">✖</button>
+            </div>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-end">
+            <a href="#" class="btn btn-primary btn-sm">+ Dodaj uporabnika</a>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Uporabniško ime</th>
+                <th>E-pošta</th>
+                <th>Vloga</th>
+                <th>Status</th>
+                <th>Pridružitev</th>
+                <th>Akcije</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>@janeznovak</td>
+                <td>janez.novak@example.com</td>
+                <td>Uporabnik</td>
+                <td><span class="badge bg-success">Aktiven</span></td>
+                <td>12. 5. 2024</td>
+                <td>
+                  <button class="btn btn-outline-secondary btn-sm">Blokiraj</button>
+                  <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                </td>
+              </tr>
+              <tr>
+                <td>@maja</td>
+                <td>maja.kovac@example.com</td>
+                <td>Admin</td>
+                <td><span class="badge bg-primary">Admin</span></td>
+                <td>3. 3. 2024</td>
+                <td>
+                  <button class="btn btn-outline-secondary btn-sm">Blokiraj</button>
+                  <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                </td>
+              </tr>
+              <tr>
+                <td>@peter</td>
+                <td>peter.hribar@example.com</td>
+                <td>Uporabnik</td>
+                <td><span class="badge bg-secondary">Blokiran</span></td>
+                <td>28. 2. 2024</td>
+                <td>
+                  <button class="btn btn-outline-secondary btn-sm">Blokiraj</button>
+                  <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav aria-label="Strani uporabnikov" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">Prejšnja</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Naslednja</a></li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

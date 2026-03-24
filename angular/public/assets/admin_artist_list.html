@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin - seznam izvajalcev</title>
+  </head>
+
+  <body class="bg-light min-vh-100 d-flex flex-column">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+        <a href="admin_dashboard.html" class="btn btn-outline-primary btn-sm">Nazaj na dashboard</a>
+      </div>
+    </header>
+
+    <main class="container flex-grow-1 py-5">
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <span>Upravljanje izvajalcev (dinamično)</span>
+
+          <div class="input-bar input-group input-group-sm">
+            <input
+              type="text"
+              id="artistSearch"
+              class="form-control"
+              placeholder="Išči izvajalca..."
+            />
+            <button class="btn btn-outline-secondary">✖</button>
+          </div>
+
+          <a href="admin_add_artist.html" class="btn btn-primary btn-sm">+ Dodaj izvajalca</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Ime</th>
+                <th>Št. koncertov</th>
+                <th>Priljubljen</th>
+                <th>Akcije</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Louis Tomlinson</td>
+                <td>3</td>
+                <td>✅</td>
+                <td>
+                  <a href="admin_add_artist.html" class="btn btn-outline-secondary btn-sm">Uredi</a>
+                  <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Beth Hart</td>
+                <td>2</td>
+                <td>✅</td>
+                <td>
+                  <a href="admin_add_artist.html" class="btn btn-outline-secondary btn-sm">Uredi</a>
+                  <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav aria-label="Strani izvajalcev" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">Prejšnja</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">Naslednja</a></li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Registracija</title>
+  </head>
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+              <h2 class="text-center mb-4">Registracija</h2>
+
+              <form id="registerForm" autocomplete="off" novalidate>
+                <!-- Ime -->
+                <div class="mb-3">
+                  <label for="firstName" class="form-label">Ime</label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    class="form-control"
+                    placeholder="Vnesite svoje ime"
+                    required
+                  />
+                </div>
+
+                <!-- Priimek -->
+                <div class="mb-3">
+                  <label for="lastName" class="form-label">Priimek</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    class="form-control"
+                    placeholder="Vnesite svoj priimek"
+                    required
+                  />
+                </div>
+
+                <!-- Uporabniško ime -->
+                <div class="mb-3">
+                  <label for="username" class="form-label">Uporabniško ime</label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Izberite uporabniško ime"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                  />
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label for="email" class="form-label">E-mail naslov</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="primer@email.com"
+                    required
+                  />
+                </div>
+
+                <!-- Geslo -->
+                <div class="mb-3">
+                  <label for="password" class="form-label">Geslo</label>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Vnesite geslo"
+                    minlength="6"
+                    required
+                  />
+                  <div class="form-text">Dolžine vsaj 6 znakov.</div>
+                </div>
+
+                <!-- Potrdi geslo -->
+                <div class="mb-3">
+                  <label for="confirmPassword" class="form-label">Potrditev gesla</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    class="form-control"
+                    placeholder="Ponovno vnesite geslo"
+                    required
+                  />
+                </div>
+
+                <!-- Ethereum / Blockchain denarnica -->
+                <div class="mb-3">
+                  <label for="walletAddress" class="form-label"
+                    >Naslov blockchain denarnice (Ethereum)</label
+                  >
+                  <input
+                    type="text"
+                    id="walletAddress"
+                    name="walletAddress"
+                    class="form-control"
+                    placeholder="0x..."
+                    pattern="^0x[a-fA-F0-9]{40}$"
+                  />
+                  <div class="form-text">Uporablja se za plačila preko blockchaina.</div>
+                </div>
+
+                <!-- Obvestila -->
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="emailNotif" />
+                  <label class="form-check-label" for="emailNotif"
+                    >E-mail obvestila o novih koncertih</label
+                  >
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="favArtistNotif" />
+                  <label class="form-check-label" for="favArtistNotif"
+                    >Obvestila o najljubših izvajalcih</label
+                  >
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="notifOffers" />
+                  <label class="form-check-label" for="notifOffers"
+                    >Obvestila o posebnih ponudbah in popustih</label
+                  >
+                </div>
+                <div class="form-text">
+                  Nastavitve obvestil lahko kadarkoli spremeniš v svojem profilu.
+                </div>
+
+                <!-- Napake -->
+                <div id="errorMsg" class="text-danger mb-3"></div>
+
+                <!-- Preusmeri na prijavno stran po kliku in izpisi uspešnost OK/NAPAKA-->
+                <a href="login.html" class="btn btn-primary w-100" role="button">Registriraj se</a>
+                <!--preusmeri kasneje-->
+              </form>
+
+              <div class="text-center mt-3">
+                <a href="login.html">Že imaš račun? Prijavi se</a>
+                <!--preusmeri kasneje-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

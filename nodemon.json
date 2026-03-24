@@ -1,0 +1,6 @@
+{
+  "watch": ["api", "hbs", "public", "app.js", "bin"],
+  "ext": "js,json",
+  "ignore": ["node_modules"],
+  "legacyWatch": true
+}

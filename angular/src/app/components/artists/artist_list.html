@@ -1,0 +1,100 @@
+<!-- MAIN -->
+<main class="flex-grow-1 d-flex align-items-center justify-content-center text-center min-vh-100">
+  <div class="container my-5">
+    @if (alert) {
+      <div class="alert alert-danger m-3">Za sledenje izvajalcem se moraš prijaviti.</div>
+    }
+
+    <div class="mb-4 text-center">
+      <h2 class="fw-bold mb-3">Vsi izvajalci</h2>
+      <div class="input-bar-list input-group shadow-sm">
+        <input
+          type="text"
+          class="form-control"
+          id="searchArtists"
+          placeholder="Poišči izvajalca ..."
+          [(ngModel)]="searchText"
+          (input)="onSearchInput()"
+          (focus)="showAutocomplete = true"
+          (blur)="hideAutocomplete()"
+        />
+        <button class="btn btn-primary" (click)="search()">Išči</button>
+
+        <!-- Autocomplete dropdown -->
+        @if (showAutocomplete && autocompleteResults.length > 0) {
+          <ul class="list-group position-absolute w-100 shadow-sm" style="top: 100%; z-index: 1000">
+            @for (o of autocompleteResults; track $index) {
+              <li class="list-group-item list-group-item-action" (click)="autocompleteSearch(o)">
+                {{ o }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      <small class="text-muted d-block mt-2">🔍 Uporabi autocomplete za hitrejše iskanje</small>
+    </div>
+
+    <div class="row g-4">
+      @for (artist of artistsPage; track artist) {
+        <div class="col-md-6 col-lg-4 artist-card">
+          <div class="card shadow-sm border-0 h-100">
+            <img
+              [src]="artist.image"
+              class="card-img img-fluid mb-3 mx-auto mt-3"
+              alt="Slika izvajalca"
+            />
+            <div class="card-body text-center d-flex flex-column">
+              <h6 class="fw-semibold mb-3">{{ artist.name }}</h6>
+
+              @if (user) {
+                @if (userFollows(artist)) {
+                  <button
+                    class="btn btn-outline-danger btn-sm mt-auto"
+                    (click)="unfollowArtist(artist._id)"
+                  >
+                    Unfollow
+                  </button>
+                } @else {
+                  <button
+                    class="btn btn-outline-primary btn-sm mt-auto"
+                    (click)="followArtist(artist._id)"
+                  >
+                    Follow
+                  </button>
+                }
+              } @else {
+                <button class="btn btn-outline-primary btn-sm mt-auto" (click)="showAlert()">
+                  Follow
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Strani koncertov" class="mt-5">
+      <ul class="pagination justify-content-center">
+        <!-- PREVIOUS -->
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="goToPage(currentPage - 1)">Prejšnja</button>
+        </li>
+
+        <!-- PAGE NUMBERS -->
+        @for (p of [].constructor(totalPages); track $index) {
+          <li class="page-item" [class.active]="currentPage === $index + 1">
+            <button class="page-link" (click)="goToPage($index + 1)">
+              {{ $index + 1 }}
+            </button>
+          </li>
+        }
+
+        <!-- NEXT -->
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="goToPage(currentPage + 1)">Naslednja</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</main>

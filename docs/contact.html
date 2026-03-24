@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - kontakt</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header>
+      <nav class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">Koncerti.net - Improved</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba aranžmajev</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Ponudba vstopnic</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Priljubljeni</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moje vstopnice</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Moj profil</a></li>
+              <li class="nav-item">
+                <a class="nav-link text-primary" href="login.html">Prijavi se</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow-1 py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h1 class="fw-bold text-primary">Kontaktiraj nas</h1>
+          <p class="text-muted lead">
+            Imaš vprašanje glede koncerta, plačila? Pošlji nam sporočilo in odgovorili ti bomo v
+            najkrajšem možnem času.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body p-4">
+                <form id="contactForm" novalidate>
+                  <div class="mb-3">
+                    <label for="name" class="form-label">Ime in priimek</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      name="name"
+                      required
+                      placeholder="Janez Novak"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="email" class="form-label">E-pošta</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      required
+                      placeholder="janez.novak@email.com"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="subject" class="form-label">Zadeva</label>
+                    <select id="subject" name="subject" class="form-select" required>
+                      <option value="">Izberi temo...</option>
+                      <option value="ticket">Težava pri nakupu vstopnice</option>
+                      <option value="account">Težave s prijavo</option>
+                      <option value="ai">AI priporočila</option>
+                      <option value="other">Drugo</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="message" class="form-label">Sporočilo</label>
+                    <textarea
+                      class="form-control"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      required
+                      placeholder="Opiši svojo težavo ali vprašanje..."
+                    ></textarea>
+                  </div>
+
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-4 w-100">
+                      Pošlji sporočilo
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 text-muted small">
+          <p>
+            Ali nas želiš kontaktirati neposredno?
+            <a href="mailto:support@koncerti.net" class="text-primary fw-semibold"
+              >support@koncerti.net</a
+            >
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-5">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="contact.html" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

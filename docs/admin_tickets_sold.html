@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin - upravljanje uporabnikov</title>
+  </head>
+
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+        <a href="admin_dashboard.html" class="btn btn-outline-primary btn-sm">Nazaj na dashboard</a>
+      </div>
+    </header>
+
+    <main class="container flex-grow-1 mt-5 mb-5">
+      <section id="vstopnice" class="content-section">
+        <h2 class="fw-bold mb-4 mt-3">Pregled prodanih vstopnic</h2>
+
+        <div class="card border-0 shadow-sm mb-5">
+          <div
+            class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+          >
+            <div class="flex-grow-1 text-start">
+              <span>Upravljanje vstopnic</span>
+            </div>
+
+            <div class="flex-grow-1 d-flex justify-content-center">
+              <!-- search bar -->
+              <div class="input-bar input-group input-group-sm">
+                <input
+                  type="text"
+                  id="ticketSearch"
+                  class="form-control"
+                  placeholder="Išči kupca ali koncert..."
+                />
+                <button class="btn btn-outline-secondary" id="clearTicketSearch">✖</button>
+              </div>
+            </div>
+
+            <!--<div class="flex-grow-1 d-flex justify-content-end">
+        <button class="btn btn-outline-success btn-sm">📥 Izvozi CSV</button>
+      </div>-->
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Kupcu</th>
+                  <th>Email</th>
+                  <th>Koncert</th>
+                  <th>Datum koncerta</th>
+                  <th>Količina</th>
+                  <th>Skupna cena</th>
+                  <th>Način plačila</th>
+                  <th>Datum nakupa</th>
+                  <th>Status</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Janez Novak</td>
+                  <td>janez.novak@example.com</td>
+                  <td>Louis Tomlinson - Gradec</td>
+                  <td>10.10.2026</td>
+                  <td>2</td>
+                  <td>90 €</td>
+                  <td>Stripe</td>
+                  <td>15.09.2026</td>
+                  <td><span class="badge bg-success">Plačano</span></td>
+                  <td>
+                    <button class="btn btn-outline-primary btn-sm">Ogled</button>
+                    <button class="btn btn-outline-danger btn-sm">Povrni</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Marija Kovač</td>
+                  <td>marija.kovac@example.com</td>
+                  <td>Beth Hart - Padova</td>
+                  <td>05.05.2026</td>
+                  <td>1</td>
+                  <td>45 €</td>
+                  <td>Blockchain</td>
+                  <td>22.04.2026</td>
+                  <td><span class="badge bg-success">Plačano</span></td>
+                  <td>
+                    <button class="btn btn-outline-primary btn-sm">Ogled</button>
+                    <button class="btn btn-outline-danger btn-sm">Povrni</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Tina Perko</td>
+                  <td>tina.perko@example.com</td>
+                  <td>I Prevail - Dunaj</td>
+                  <td>11.10.2026</td>
+                  <td>3</td>
+                  <td>135 €</td>
+                  <td>Stripe</td>
+                  <td>28.08.2026</td>
+                  <td><span class="badge bg-warning text-dark">V obdelavi</span></td>
+                  <td>
+                    <button class="btn btn-outline-primary btn-sm">Ogled</button>
+                    <button class="btn btn-outline-secondary btn-sm" disabled>Ni možno</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Strani vstopnic" class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><a class="page-link" href="#">Prejšnja</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Naslednja</a></li>
+            </ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

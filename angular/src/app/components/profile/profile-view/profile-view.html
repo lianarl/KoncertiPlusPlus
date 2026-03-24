@@ -1,0 +1,288 @@
+<main class="container mt-5 mb-5 min-vh-100">
+  <!-- Loading state -->
+  @if (loading) {
+    <div class="text-center p-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Nalagam profil...</span>
+      </div>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (error && !loading) {
+    <div class="alert alert-danger">{{ error }}</div>
+  }
+
+  <!-- Profile content -->
+  @if (profile && !loading) {
+    <div class="card border-0 shadow-sm p-4">
+      <h2 class="fw-bold mb-4 text-center">{{ profile.user.username }} - profil</h2>
+
+      <div class="row mb-4">
+        <!-- LEVI DEL -->
+        <div class="col-md-4 text-center">
+          <img
+            [src]="profile.user.profileImage | imageUrl"
+            alt="Profilna slika"
+            class="img-fluid rounded-circle mb-3"
+            width="120"
+          />
+          <h5 class="fw-semibold">{{ profile.user.firstName }} {{ profile.user.lastName }}</h5>
+          <p class="text-muted small mb-2">{{ profile.user.email }}</p>
+          <a routerLink="/profile-edit" class="btn btn-outline-primary btn-sm mb-3">
+            Uredi profil
+          </a>
+
+          <!-- Točke zvestobe -->
+          <div class="card bg-light border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="fw-semibold mb-2">🎁 Točke zvestobe</h5>
+              <p class="mb-1">
+                Trenutno stanje: <strong>{{ profile.loyaltyPoints }} točk</strong>
+              </p>
+              <p class="small text-muted mb-3">
+                Vrednost: €{{ (profile.loyaltyPoints / 100).toFixed(2) }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESNI DEL -->
+        <div class="col-md-8">
+          <div class="mt-4">
+            <h6 class="fw-semibold">Blockchain denarnica</h6>
+            @if (!profile.user.blockchainWallet) {
+              <div class="alert alert-info mb-3">
+                <small>🔒 Poveži MetaMask denarnico za plačevanje vstopnic s kriptovaluto.</small>
+              </div>
+              <button class="btn btn-success w-100" (click)="connectMetaMask()">
+                🦊 Poveži MetaMask
+              </button>
+            } @else {
+              <div class="input-group mb-3">
+                <input
+                  type="text"
+                  class="form-control font-monospace small"
+                  [value]="profile.user.blockchainWallet"
+                  readonly
+                />
+                <button
+                  class="btn btn-outline-secondary"
+                  (click)="copyToClipboard(profile.user.blockchainWallet)"
+                  title="Kopiraj naslov"
+                >
+                  📋
+                </button>
+              </div>
+              <small class="text-muted">
+                ✅ MetaMask povezan |
+                <a href="javascript:void(0)" (click)="disconnectMetaMask()" class="text-danger"
+                  >Odklopi</a
+                >
+              </small>
+            }
+          </div>
+
+          <!-- Poveži Spotify -->
+          <div class="border rounded p-3 mb-4 bg-white shadow-sm">
+            @if (!profile.spotifyIntegration.spotifyConnected) {
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="fw-semibold mb-1">🎧 Poveži Spotify račun</h6>
+                  <p class="small text-muted mb-0">
+                    Personaliziraj priporočila koncertov glede na glasbo, ki jo poslušaš.
+                  </p>
+                </div>
+                <button class="btn btn-success btn-sm" (click)="connectSpotify()">
+                  Poveži Spotify
+                </button>
+              </div>
+            } @else {
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 class="fw-semibold mb-1 text-success">🎧 Spotify povezan</h6>
+                  <p class="small text-muted mb-0">
+                    Uporabnik: {{ profile.spotifyIntegration.spotifyUserId }}
+                  </p>
+                </div>
+                <button class="btn btn-outline-danger btn-sm" (click)="disconnectSpotify()">
+                  Odklopi
+                </button>
+              </div>
+            }
+          </div>
+
+          <!-- Statistika -->
+          <div class="row text-center mt-4">
+            <div class="col-4">
+              <h3 class="fw-bold text-primary">{{ profile.stats.totalTickets }}</h3>
+              <p class="small text-muted">Vstopnic</p>
+            </div>
+            <div class="col-4">
+              <h3 class="fw-bold text-success">{{ profile.stats.activeTickets }}</h3>
+              <p class="small text-muted">Aktivnih</p>
+            </div>
+            <div class="col-4">
+              <h3 class="fw-bold text-warning">{{ profile.stats.followingArtists }}</h3>
+              <p class="small text-muted">Sledim</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VSTOPNICE -->
+      <hr class="my-4" />
+      <h4 class="fw-bold mb-3" id="tickets">Moje vstopnice</h4>
+
+      @if (paginatedTickets.length === 0) {
+        <p class="text-muted text-center">Še nimaš kupljenih vstopnic.</p>
+      } @else {
+        <div class="row g-3">
+          @for (ticket of paginatedTickets; track ticket._id) {
+            <div class="col-md-6 col-lg-4">
+              <div class="card shadow-sm border-0 h-100 text-center">
+                <img
+                  [src]="ticket.concert.image"
+                  class="card-img img-fluid mb-3 mx-auto mt-3"
+                  alt="{{ ticket.concert.title }}"
+                  style="max-height: 200px; object-fit: cover"
+                />
+                <div class="card-body d-flex flex-column">
+                  <h6 class="fw-semibold mb-1">
+                    {{ ticket.concert?.title || 'Izbrisani koncert' }}
+                  </h6>
+                  <p class="text-muted small mb-1">
+                    {{ ticket.concert?.venue?.city || 'N/A' }} —
+                    {{
+                      ticket.concert?.date
+                        ? (ticket.concert.date | date: 'dd.MM.yyyy HH:mm')
+                        : 'N/A'
+                    }}
+                  </p>
+
+                  <!-- Prikaži vse artiste -->
+                  @if (ticket.concert.artists && ticket.concert.artists.length > 0) {
+                    <p class="text-muted small mb-1">
+                      Izvajalci:
+                      @for (artist of ticket.concert.artists; track artist._id) {
+                        <span>{{ artist.name }}</span>
+                        @if (!$last) {
+                          <span>, </span>
+                        }
+                      }
+                    </p>
+                  }
+
+                  <p class="text-muted small mb-0">
+                    Količina: <strong>{{ ticket.quantity }}x</strong>
+                  </p>
+                  <p class="text-muted small mb-0">
+                    Tip: <strong>{{ ticket.ticketDetails?.ticketType || 'N/A' }}</strong>
+                  </p>
+                  <p class="text-muted small mb-3">
+                    Cena: <strong>€{{ ticket.totalPrice | priceFormat }}</strong>
+                  </p>
+
+                  <div class="mt-auto d-flex gap-2 flex-wrap">
+                    @if (ticket.ticketDetails.ticketType === 'vip') {
+                      <a
+                        [routerLink]="['/chat/vip', ticket.concert._id]"
+                        class="btn btn-outline-primary btn-sm w-100"
+                      >
+                        💬 Pogovor
+                      </a>
+                    } @else {
+                      <a
+                        [routerLink]="['/chat', ticket.concert._id]"
+                        class="btn btn-outline-primary btn-sm w-100"
+                      >
+                        💬 Pogovor
+                      </a>
+                    }
+
+                    <!--@if (ticket.status === 'active') {
+                      <button class="btn btn-outline-secondary btn-sm w-100">
+                        📥 Prenesi QR kodo
+                      </button>
+                    }-->
+                    <!-- Spremeni iz new Date() v helper metodo -->
+                    <!--@if (ticket.status === 'active' && isConcertUpcoming(ticket.concert.date)) {
+                      <button class="btn btn-outline-danger btn-sm w-100">↩️ Vrni vstopnico</button>
+                    }-->
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Pagination za tickets -->
+        <nav aria-label="Strani vstopnic" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="ticketsPage === 1">
+              <a class="page-link" (click)="goToTicketsPage(ticketsPage - 1)">Prejšnja</a>
+            </li>
+            @for (page of ticketPages; track page) {
+              <li class="page-item" [class.active]="ticketsPage === page">
+                <a class="page-link" (click)="goToTicketsPage(page)">{{ page }}</a>
+              </li>
+            }
+            <li class="page-item" [class.disabled]="ticketsPage === ticketsTotalPages">
+              <a class="page-link" (click)="goToTicketsPage(ticketsPage + 1)">Naslednja</a>
+            </li>
+          </ul>
+        </nav>
+      }
+
+      <!-- PRILJUBLJENI IZVAJALCI -->
+      <hr class="my-4" />
+      <h4 class="fw-bold mb-3" id="artists">Sledim izvajalcem</h4>
+
+      @if (paginatedArtists.length === 0) {
+        <p class="text-muted text-center">Še ne slediš nobenemu izvajalcu.</p>
+      } @else {
+        <div class="row g-3">
+          @for (artist of paginatedArtists; track artist._id) {
+            <div class="col-md-6 col-lg-4">
+              <div class="card shadow-sm border-0 h-100">
+                <img
+                  [src]="artist.image"
+                  class="card-img mb-3 mx-auto mt-3"
+                  alt="{{ artist.name }}"
+                  style="max-height: 200px; object-fit: cover"
+                />
+                <div class="card-body text-center d-flex flex-column">
+                  <h6 class="fw-semibold mb-1">{{ artist.name }}</h6>
+                  <p class="text-muted small mb-3">{{ formatGenre(artist.genre) }}</p>
+                  <button
+                    class="btn btn-outline-danger btn-sm mt-auto"
+                    (click)="unfollowArtist(artist._id)"
+                  >
+                    Unfollow
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Pagination za artists -->
+        <nav aria-label="Strani izvajalcev" class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="artistsPage === 1">
+              <a class="page-link" (click)="goToArtistsPage(artistsPage - 1)">Prejšnja</a>
+            </li>
+            @for (page of artistPages; track page) {
+              <li class="page-item" [class.active]="artistsPage === page">
+                <a class="page-link" (click)="goToArtistsPage(page)">{{ page }}</a>
+              </li>
+            }
+            <li class="page-item" [class.disabled]="artistsPage === artistsTotalPages">
+              <a class="page-link" (click)="goToArtistsPage(artistsPage + 1)">Naslednja</a>
+            </li>
+          </ul>
+        </nav>
+      }
+    </div>
+  }
+</main>

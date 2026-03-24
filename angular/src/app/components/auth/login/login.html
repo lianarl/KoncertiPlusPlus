@@ -1,0 +1,79 @@
+<app-minimal-layout>
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center pt-5 min-vh-100">
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Prijava</h2>
+
+            @if (errorMessage) {
+              <div class="alert alert-danger" role="alert">
+                <strong>Napaka:</strong> {{ errorMessage }}
+              </div>
+            }
+            @if (successMessage) {
+              <div class="alert alert-success" role="alert">
+                <strong>Uspeh:</strong> {{ successMessage }}
+              </div>
+            }
+
+            <form
+              (submit)="submitForm($event)"
+              autocomplete="off"
+              novalidate
+              [class.form-disabled]="isSubmitting"
+            >
+              <!--email-->
+              <div class="mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  [(ngModel)]="email"
+                  name="email"
+                  placeholder="Vpiši e-mail..."
+                  [class.is-invalid]="errorMessage && !email"
+                  [disabled]="isSubmitting"
+                  required
+                />
+              </div>
+              <!--geslo-->
+              <div class="mb-3">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  [(ngModel)]="password"
+                  name="password"
+                  placeholder="••••••"
+                  [class.is-invalid]="errorMessage && password.length < 6"
+                  [disabled]="isSubmitting"
+                  required
+                />
+              </div>
+
+              <!--<div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="rememberMe" />
+                <label class="form-check-label" for="rememberMe">Zapomni se me</label>
+              </div>-->
+
+              <!-- Gumb za prijavo -->
+              <button
+                type="submit"
+                class="btn btn-primary w-100"
+                [disabled]="!email || !password || isSubmitting"
+              >
+                {{ isSubmitting ? 'Prijavljam...' : 'Prijavi se' }}
+              </button>
+            </form>
+
+            <div class="extra-links text-center mt-3">
+              <a routerLink="/forgot-password">Pozabljeno geslo?</a> |
+              <a routerLink="/register">Registriraj se</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</app-minimal-layout>

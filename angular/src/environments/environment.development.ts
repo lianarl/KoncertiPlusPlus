@@ -1,0 +1,5 @@
+export const environment = {
+  apiUrl: 'http://127.0.0.1:3000/api',
+  socketUrl: 'http://127.0.0.1:3000',
+  production: false,
+};

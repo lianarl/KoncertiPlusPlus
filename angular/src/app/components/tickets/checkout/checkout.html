@@ -1,0 +1,324 @@
+<app-minimal-layout>
+  <main class="container py-5 flex-grow-1">
+    <div class="row g-4">
+      <!-- Povzetek -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+          <h4 class="fw-bold mb-3">Povzetek naročila</h4>
+
+          <div *ngIf="loading" class="text-muted">Nalagam podatke…</div>
+
+          <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+          </div>
+
+          <ng-container *ngIf="!loading && concert && ticketType">
+            <!-- koncert info -->
+            <div class="d-flex align-items-center mb-3">
+              <img
+                [src]="
+                  concert?.image?.[0] || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'
+                "
+                alt="Koncert slika"
+                class="img-fluid rounded me-3"
+                width="100"
+              />
+              <div>
+                <h5 class="mb-1">{{ concert.title }}</h5>
+                <p class="text-muted small mb-0">
+                  {{ concert?.venue?.city }}, {{ concert?.venue?.country }} —
+                  {{ concert?.date | date: 'dd.MM.yyyy, HH:mm' }}
+                </p>
+
+                <p class="text-muted small mb-0">
+                  Vstopna točka <strong>{{ departureCity }}</strong>
+                </p>
+
+                <p class="text-muted small mb-0">
+                  Vrsta aranžmaja <strong>{{ arrangementText }}</strong>
+                </p>
+
+                <p class="text-muted small mb-0">
+                  Tip vstopnice <strong>{{ ticketType.type | uppercase }}</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- kolicina + cene -->
+            <div class="border rounded p-3 mb-3 bg-light">
+              <!-- kolicina -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Število vstopnic:</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="10"
+                  class="form-control form-control-sm w-auto text-center"
+                  [(ngModel)]="quantity"
+                  (ngModelChange)="clampQty(); clampLoyaltyToUse()"
+                  name="quantity"
+                />
+              </div>
+
+              <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item d-flex justify-content-between">
+                  <span>Cena vstopnice</span>
+                  <span>{{ formatEurFromCents(unitTicketCents) }}</span>
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between" *ngIf="transportOption">
+                  <span>Prevoz (na osebo)</span>
+                  <span>{{ formatEurFromCents(unitTransportCents) }}</span>
+                </li>
+
+                <li class="list-group-item d-flex justify-content-between fw-bold">
+                  <span>Skupaj</span>
+                  <span>{{ formatEurFromCents(subtotalCents) }}</span>
+                </li>
+
+                <!-- 🎁 popust -->
+                <li
+                  class="list-group-item d-flex justify-content-between text-success"
+                  *ngIf="useLoyalty && loyaltyDiscountCents > 0"
+                >
+                  <span>Popust (točke zvestobe)</span>
+                  <span>-{{ formatEurFromCents(loyaltyDiscountCents) }}</span>
+                </li>
+
+                <li
+                  class="list-group-item d-flex justify-content-between fw-bold"
+                  *ngIf="useLoyalty && loyaltyDiscountCents > 0"
+                >
+                  <span>Za plačilo</span>
+                  <span>{{ formatEurFromCents(totalAfterDiscountCents) }}</span>
+                </li>
+              </ul>
+
+              <!-- 🎁 tocke zvestobe -->
+              <div class="border rounded p-3 bg-white">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div>
+                    <h6 class="fw-semibold mb-1">🎁 Točke zvestobe</h6>
+                    <p class="small text-muted mb-0">
+                      Na voljo: <strong>{{ loyaltyPoints }}</strong> točk
+                      <span class="text-muted"> (1 točka = 0,01€)</span>
+                    </p>
+                  </div>
+
+                  <span class="badge bg-light text-dark border">
+                    Max: {{ maxUsableLoyaltyPoints }}
+                  </span>
+                </div>
+
+                <hr class="my-3" />
+
+                <div class="form-check mb-2">
+                  <input
+                    type="checkbox"
+                    id="useLoyalty"
+                    class="form-check-input"
+                    [(ngModel)]="useLoyalty"
+                    (ngModelChange)="onToggleLoyalty()"
+                    name="useLoyalty"
+                    [disabled]="loyaltyPoints <= 0 || maxUsableLoyaltyPoints <= 0"
+                  />
+                  <label for="useLoyalty" class="form-check-label small">
+                    Želim unovčiti točke zvestobe pri tem nakupu.
+                  </label>
+                </div>
+
+                <div *ngIf="useLoyalty" class="mt-3">
+                  <label class="small text-muted mb-1 d-block"> Koliko točk želiš porabiti? </label>
+
+                  <div class="d-flex align-items-center gap-2">
+                    <input
+                      type="range"
+                      class="form-range"
+                      [min]="0"
+                      [max]="maxUsableLoyaltyPoints"
+                      [(ngModel)]="loyaltyPointsToUse"
+                      (ngModelChange)="clampLoyaltyToUse()"
+                      name="loyaltyPointsToUseRange"
+                    />
+
+                    <input
+                      type="number"
+                      class="form-control form-control-sm w-auto text-center"
+                      [min]="0"
+                      [max]="maxUsableLoyaltyPoints"
+                      [(ngModel)]="loyaltyPointsToUse"
+                      (ngModelChange)="clampLoyaltyToUse()"
+                      name="loyaltyPointsToUse"
+                      style="max-width: 110px"
+                    />
+                  </div>
+
+                  <p class="small text-muted mt-2 mb-0">
+                    Uporabil boš <strong>{{ loyaltyPointsToUse }}</strong> točk =
+                    <strong>{{ formatEurFromCents(loyaltyDiscountCents) }}</strong> popusta.
+                  </p>
+
+                  <p class="small text-muted mb-0">
+                    Za plačilo ostane
+                    <strong>{{ formatEurFromCents(totalAfterDiscountCents) }}</strong
+                    >.
+                  </p>
+                </div>
+
+                <div *ngIf="loyaltyPoints <= 0" class="small text-muted mt-2">
+                  Trenutno nimaš točk zvestobe.
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info small mb-0">
+              💡 Plačilo se izvede varno preko Stripe Checkout (odpre se Stripe stran) ali pa prek
+              blockchaina z MetaMask povezavo.
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <!-- Plačilo -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+          <h4 class="fw-bold mb-3">Izberi način plačila</h4>
+
+          <ul class="nav nav-tabs mb-3" id="paymentTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="stripe-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#stripe"
+                type="button"
+                role="tab"
+              >
+                💳 Stripe (kartica)
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="blockchain-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#blockchain"
+                type="button"
+                role="tab"
+              >
+                🪙 Blockchain
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Stripe -->
+            <div class="tab-pane fade show active" id="stripe" role="tabpanel">
+              <p class="text-muted small">
+                Klik na gumb te preusmeri na Stripe Checkout, kjer vneseš podatke kartice.
+              </p>
+
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="pogojiUporabeStripe"
+                  [(ngModel)]="stripeTermsAccepted"
+                  name="stripeTermsAccepted"
+                />
+                <label class="form-check-label" for="pogojiUporabeStripe">
+                  Strinjam se s <a routerLink="/terms" class="text-dark">pogoji uporabe</a>.
+                </label>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                [disabled]="loading || paying || !concert || !ticketType"
+                (click)="payWithStripe()"
+              >
+                {{ paying ? 'Preusmerjam na Stripe…' : 'Nadaljuj na Stripe' }}
+              </button>
+
+              <div class="small text-muted mt-2" *ngIf="useLoyalty && loyaltyPointsToUse > 0">
+                🎁 Uporabljaš {{ loyaltyPointsToUse }} točk ({{
+                  formatEurFromCents(loyaltyDiscountCents)
+                }}
+                popusta).
+              </div>
+            </div>
+
+            <!-- Blockchain Tab -->
+            <div class="tab-pane fade" id="blockchain" role="tabpanel">
+              <div class="alert alert-info mb-3">
+                <strong>🦊 MetaMask plačilo</strong><br />
+                Plačate direktno z Ethereum denarnico. Transakcija se izvede na blockchain-u.
+              </div>
+
+              <!-- ETH price display -->
+              <div class="card bg-light border-0 mb-3 p-3" *ngIf="ethPrice">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-muted">Trenutni tečaj ETH:</span>
+                  <strong>€{{ ethPrice.toFixed(2) }}</strong>
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-2"
+                  *ngIf="ethAmount"
+                >
+                  <span class="text-muted">Plačilo v ETH:</span>
+                  <strong class="text-primary">{{ ethAmount.toFixed(6) }} ETH</strong>
+                </div>
+              </div>
+
+              <!-- Loading ETH price -->
+              <div class="text-center text-muted mb-3" *ngIf="!ethPrice">
+                <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                Nalagam ETH ceno...
+              </div>
+
+              <!-- Pogoji uporabe -->
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="pogojiUporabeBlockchain"
+                  [(ngModel)]="blockchainTermsAccepted"
+                />
+                <label class="form-check-label small" for="pogojiUporabeBlockchain">
+                  Strinjam se s
+                  <a href="/terms" target="_blank">pogoji uporabe</a> in
+                  <a href="/privacy" target="_blank">politiko zasebnosti</a>.
+                </label>
+              </div>
+
+              <!-- Pay button -->
+              <button
+                type="button"
+                class="btn btn-success w-100"
+                (click)="payWithBlockchain()"
+                [disabled]="!blockchainTermsAccepted || blockchainProcessing || !ethPrice"
+              >
+                <span *ngIf="!blockchainProcessing">
+                  🦊 Plačaj z MetaMask
+                  <span *ngIf="ethAmount">({{ ethAmount.toFixed(6) }} ETH)</span>
+                </span>
+                <span *ngIf="blockchainProcessing">
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  Procesiranje...
+                </span>
+              </button>
+
+              <p class="text-muted small text-center mt-3 mb-0">
+                🔐 Varno plačilo preko smart contract-a na Ethereum blockchain-u
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <a routerLink="/" class="text-muted small">← Nazaj na domov</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</app-minimal-layout>

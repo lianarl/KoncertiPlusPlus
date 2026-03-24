@@ -1,0 +1,122 @@
+<div class="concert-list-container">
+  <div class="container py-5">
+    <h1 class="text-center mb-4">Koncerti</h1>
+
+    <!-- Search and Filters -->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Iskanje po naslovu, opisu, programu, žanru, mestu, lokaciji..."
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()"
+          />
+          <button class="btn btn-primary" type="button" (click)="onSearch()">Iskanje</button>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <label class="form-label mb-0 me-2"><strong>Filtriraj:</strong></label>
+          <div class="d-flex align-items-center gap-2">
+            <label class="small text-muted mb-0">Status:</label>
+            <select
+              class="form-select form-select-sm"
+              style="width: auto"
+              [(ngModel)]="filters.status"
+              (change)="onFilterChange()"
+            >
+              <option [ngValue]="undefined">Vsi statusi</option>
+              <option value="active">Aktiven</option>
+              <option value="sold-out">Razprodan</option>
+              <option value="past">Pretekli</option>
+            </select>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label class="small text-muted mb-0">Razvrsti po:</label>
+            <select
+              class="form-select form-select-sm"
+              style="width: auto"
+              [(ngModel)]="filters.sortBy"
+              (change)="onFilterChange()"
+            >
+              <option value="date">Datumu</option>
+              <option value="title">Naslovu</option>
+              <option value="viewCount">Popularnosti</option>
+            </select>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <label class="small text-muted mb-0">Vrstni red:</label>
+            <select
+              class="form-select form-select-sm"
+              style="width: auto"
+              [(ngModel)]="filters.order"
+              (change)="onFilterChange()"
+            >
+              <option value="asc">Naraščajoče</option>
+              <option value="desc">Padajoče</option>
+            </select>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" (click)="clearFilters()">
+            <i class="bi bi-x-circle"></i> Počisti filtere
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Nalaganje...</span>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="alert alert-danger" role="alert">{{ error }}</div>
+
+    <!-- Concerts Grid -->
+    <div *ngIf="!loading && !error" class="row g-4">
+      <div *ngFor="let concert of concerts" class="col-md-4">
+        <app-concert-card [concert]="concert"></app-concert-card>
+      </div>
+    </div>
+
+    <!-- No results -->
+    <div *ngIf="!loading && !error && concerts.length === 0" class="text-center py-5">
+      <p class="text-muted">Ni najdenih koncertov.</p>
+    </div>
+
+    <!-- Pagination -->
+    <nav *ngIf="totalPages > 1" class="mt-4" aria-label="Concert pagination">
+      <ul class="pagination justify-content-center">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button
+            class="page-link"
+            (click)="onPageChange(currentPage - 1)"
+            [disabled]="currentPage === 1"
+          >
+            Prejšnja
+          </button>
+        </li>
+        <li
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          class="page-item"
+          [class.active]="i + 1 === currentPage"
+        >
+          <button class="page-link" (click)="onPageChange(i + 1)">{{ i + 1 }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button
+            class="page-link"
+            (click)="onPageChange(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+          >
+            Naslednja
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

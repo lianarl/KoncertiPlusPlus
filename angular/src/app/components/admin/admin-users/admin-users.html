@@ -1,0 +1,118 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Upravljanje uporabnikov</h2>
+
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Seznam uporabnikov</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="searchUsers()"
+                class="form-control"
+                placeholder="Išči uporabnika..."
+              />
+              <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+            </div>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-end">
+            <!--<button class="btn btn-primary btn-sm">+ Dodaj uporabnika</button>-->
+          </div>
+        </div>
+
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Avatar</th>
+                  <th>Uporabniško ime</th>
+                  <th>E-pošta</th>
+                  <th>Vloga</th>
+                  <th>Status</th>
+                  <th>Pridružitev</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (users.length === 0) {
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                      Ni uporabnikov za prikaz
+                    </td>
+                  </tr>
+                }
+                @for (user of users; track user._id) {
+                  <tr>
+                    <td>
+                      <img
+                        [src]="user.profileImage | imageUrl"
+                        alt="{{ user.username }}"
+                        class="rounded-circle"
+                        style="width: 40px; height: 40px; object-fit: cover"
+                      />
+                    </td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getRoleBadgeClass(user.role)">
+                        {{ getRoleText(user.role) }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusBadgeClass(user.status)">
+                        {{ getStatusText(user.status) }}
+                      </span>
+                    </td>
+                    <td>{{ user.createdAt | dateFormat }}</td>
+                    <td>
+                      <button
+                        class="btn btn-outline-warning btn-sm me-1"
+                        (click)="toggleUserStatus(user._id, user.status)"
+                      >
+                        {{ user.status === 'active' ? 'Blokiraj' : 'Aktiviraj' }}
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm" (click)="deleteUser(user._id)">
+                        Izbriši
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalUsers"
+            [itemLabel]="'uporabnikov'"
+            [ariaLabel]="'Strani uporabnikov'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</main>

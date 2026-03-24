@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - prijava</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center pt-5">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+              <h2 class="text-center mb-4">Prijava</h2>
+
+              <form id="loginForm" autocomplete="off" novalidate>
+                <!--email-->
+                <div class="mb-3">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="E-mail naslov"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                  />
+                </div>
+                <!--geslo-->
+                <div class="mb-3">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Geslo"
+                    required
+                    minlength="6"
+                  />
+                </div>
+
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="rememberMe" />
+                  <label class="form-check-label" for="rememberMe">Zapomni se me</label>
+                </div>
+
+                <!-- Napake -->
+                <div id="errorMsg" class="text-danger mb-3"></div>
+
+                <!-- Preusmeri na prijavno stran po kliku in izpisi uspešnost OK/NAPAKA-->
+                <a href="#" class="btn btn-primary w-100" role="button">Prijavi se</a>
+              </form>
+
+              <div class="extra-links text-center mt-3">
+                <a href="forgot_password.html">Pozabljeno geslo?</a> |
+                <!--preusmeri kasneje-->
+                <a href="register.html">Registriraj se</a>
+                <!--preusmeri kasneje-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

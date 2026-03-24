@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <title>Koncerti - Improved - artist-card</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center text-center">
+      <!-- izvajalec kartica -->
+      <div class="col-md-6 col-lg-4 artist-card">
+        <div class="card shadow-sm border-0 h-100">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            class="card-img mb-3 mx-auto mt-3"
+            alt="Koncert slika"
+          />
+          <div class="card-body text-center d-flex flex-column">
+            <h6 class="fw-semibold mb-3">Louis Tomlinson (ime + slika oboje dinamično)</h6>
+
+            <!-- Če uporabnik sledi -->
+            <button class="btn btn-outline-danger btn-sm mt-auto">Unfollow</button>
+            <!-- Če uporabnik ne sledi -->
+            <!-- <button class="btn btn-outline-primary btn-sm mt-auto">Follow</button> -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

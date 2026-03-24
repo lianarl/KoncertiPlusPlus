@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - prijava</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center pt-5">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+              <h2 class="text-center mb-4">Prijava</h2>
+
+              <form id="loginForm" autocomplete="off" novalidate>
+                <!--email-->
+                <div class="mb-3">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="E-mail naslov"
+                    required
+                    minlength="3"
+                    maxlength="50"
+                  />
+                </div>
+                <!--geslo-->
+                <div class="mb-3">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Geslo"
+                    required
+                    minlength="6"
+                  />
+                </div>
+
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="rememberMe" />
+                  <label class="form-check-label" for="rememberMe">Zapomni se me</label>
+                </div>
+
+                <!-- Napake -->
+                <div id="errorMsg" class="alert alert-danger d-none" role="alert"></div>
+                <div id="successMsg" class="alert alert-success d-none" role="alert"></div>
+
+                <!-- Gumb za prijavo -->
+                <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+                  Prijavi se
+                </button>
+              </form>
+
+              <div class="extra-links text-center mt-3">
+                <a href="forgot_password.html">Pozabljeno geslo?</a> |
+                <a href="register.html">Registriraj se</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script>
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Skrij prev napake/sporočila
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+        errorMsg.classList.add('d-none');
+        successMsg.classList.add('d-none');
+
+        // Pridobi podatke iz forme
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        // Validacija
+        if (!email || !password) {
+          errorMsg.textContent = 'Email in geslo sta obvezna';
+          errorMsg.classList.remove('d-none');
+          return;
+        }
+
+        // Pripravi podatke za pošiljanje
+        const data = {
+          email,
+          password,
+        };
+
+        // Disable gumb med pošiljanjem
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true;
+        btn.textContent = 'Prijavljanje...';
+
+        try {
+          const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            // Uspešna prijava
+            successMsg.textContent = result.message;
+            successMsg.classList.remove('d-none');
+
+            // Shrani uporabniške podatke in JWT token v localStorage
+            localStorage.setItem('user', JSON.stringify(result.user));
+            if (result.token) {
+              localStorage.setItem('token', result.token);
+            }
+
+            // Če je izbran "Zapomni se me", shrani email
+            if (rememberMe) {
+              localStorage.setItem('rememberedEmail', email);
+            } else {
+              localStorage.removeItem('rememberedEmail');
+            }
+
+            // Počisti formo
+            document.getElementById('loginForm').reset();
+
+            // Preusmeri na glavno stran po 1 sekundi
+            setTimeout(() => {
+              // Če je admin, preusmeri na posebej stran
+              if (result.user.role === 'admin') {
+                window.location.href = 'admin_dashboard.html';
+              } else {
+                window.location.href = 'index.html';
+              }
+            }, 1000);
+          } else {
+            // Napaka
+            errorMsg.textContent = result.message || 'Napaka pri prijavi';
+            errorMsg.classList.remove('d-none');
+            btn.disabled = false;
+            btn.textContent = 'Prijavi se';
+          }
+        } catch (error) {
+          console.error('Login error:', error);
+          errorMsg.textContent = 'Napaka pri povezavi s strežnikom';
+          errorMsg.classList.remove('d-none');
+          btn.disabled = false;
+          btn.textContent = 'Prijavi se';
+        }
+      });
+
+      // Preveri če je shranjen email
+      window.addEventListener('DOMContentLoaded', () => {
+        const rememberedEmail = localStorage.getItem('rememberedEmail');
+        if (rememberedEmail) {
+          document.getElementById('email').value = rememberedEmail;
+          document.getElementById('rememberMe').checked = true;
+        }
+      });
+    </script>
+  </body>
+</html>

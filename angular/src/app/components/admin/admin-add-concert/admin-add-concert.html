@@ -1,0 +1,537 @@
+<main class="container mt-5 mb-5 min-vh-100">
+  <div class="container py-5">
+    <div class="card border-0 shadow-sm p-4">
+      <h2 class="fw-bold mb-4 text-center">Dodaj nov koncert</h2>
+
+      <!-- Success/Error Messages -->
+      <div *ngIf="success" class="alert alert-success" role="alert">
+        <i class="bi bi-check-circle"></i> {{ success }}
+      </div>
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> {{ error }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #concertForm="ngForm">
+        <div class="row g-3">
+          <!-- OSNOVNE INFORMACIJE -->
+          <h5 class="fw-semibold mt-4 mb-2">Osnovne informacije</h5>
+
+          <div class="col-md-8">
+            <label for="title" class="form-label">Naslov koncerta *</label>
+            <input
+              type="text"
+              id="title"
+              class="form-control"
+              [(ngModel)]="concert.title"
+              name="title"
+              required
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" class="form-select" [(ngModel)]="concert.status" name="status">
+              <option value="active">Active</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="sold-out">Sold Out</option>
+              <option value="past">Past</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="artistInput" class="form-label">Izvajalci *</label>
+            <div class="input-group mb-2">
+              <input
+                type="text"
+                id="artistInput"
+                class="form-control"
+                [(ngModel)]="artistInput"
+                name="artistInput"
+                (input)="onArtistInputChange()"
+                placeholder="Vnesite ime izvajalca"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Artist Suggestions Dropdown -->
+            <div
+              *ngIf="artistSuggestions.length > 0"
+              class="list-group mb-2"
+              style="max-height: 200px; overflow-y: auto"
+            >
+              <button
+                *ngFor="let artist of artistSuggestions"
+                type="button"
+                class="list-group-item list-group-item-action"
+                (click)="selectArtist(artist)"
+              >
+                <div class="d-flex align-items-center">
+                  <img
+                    *ngIf="artist.image"
+                    [src]="artist.image"
+                    alt="{{ artist.name }}"
+                    class="rounded-circle me-2"
+                    style="width: 32px; height: 32px; object-fit: cover"
+                  />
+                  <div>
+                    <strong>{{ artist.name }}</strong>
+                    <br />
+                    <small class="text-muted">{{ artist.genre?.join(', ') }}</small>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Selected Artists -->
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span
+                *ngFor="let artistId of concert.artists; let i = index"
+                class="badge bg-primary fs-6 p-2"
+              >
+                {{ getArtistName(artistId) }}
+                <button
+                  type="button"
+                  class="btn-close btn-close-white ms-2"
+                  (click)="removeArtist(i)"
+                  style="font-size: 0.7rem"
+                ></button>
+              </span>
+            </div>
+            <small class="text-muted">Vnesite ime izvajalca</small>
+          </div>
+
+          <div class="col-12">
+            <label for="image" class="form-label">Slika koncerta</label>
+            <input
+              type="file"
+              id="image"
+              class="form-control"
+              (change)="onImageSelected($event)"
+              accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+            />
+            <small class="text-muted">
+              Formati: JPEG, PNG, GIF, WebP (max 10MB). Če ne izberete slike, bo uporabljena
+              privzeta.
+            </small>
+            <div *ngIf="imagePreview" class="mt-2">
+              <img
+                [src]="imagePreview"
+                alt="Preview"
+                class="img-thumbnail"
+                style="max-height: 200px"
+              />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="date" class="form-label">Datum in čas *</label>
+            <input
+              type="datetime-local"
+              id="date"
+              class="form-control"
+              [(ngModel)]="concert.date"
+              name="date"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="genre" class="form-label">Žanr *</label>
+            <select
+              id="genre"
+              class="form-select"
+              multiple
+              size="3"
+              (change)="onGenreChange($event)"
+              required
+            >
+              <option *ngFor="let genre of genreOptions" [value]="genre">{{ genre }}</option>
+            </select>
+            <small class="text-muted">Držite Ctrl/Cmd za izbiro več žanrov</small>
+          </div>
+
+          <div class="col-md-6">
+            <label for="featured" class="form-label">Izpostavljen koncert</label>
+            <select
+              id="featured"
+              class="form-select"
+              [(ngModel)]="concert.featured"
+              name="featured"
+            >
+              <option [ngValue]="false">Ne</option>
+              <option [ngValue]="true">Da</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="description" class="form-label">Opis koncerta *</label>
+            <textarea
+              id="description"
+              class="form-control"
+              rows="4"
+              [(ngModel)]="concert.description"
+              name="description"
+              required
+              placeholder="Vnesite podroben opis koncerta ali uporabite AI generiranje spodaj..."
+            ></textarea>
+          </div>
+
+          <div class="col-12">
+            <label for="program" class="form-label">Program koncerta *</label>
+            <textarea
+              id="program"
+              class="form-control"
+              rows="4"
+              [(ngModel)]="concert.program"
+              name="program"
+              required
+              placeholder="Vnesite program koncerta ali uporabite AI generiranje spodaj..."
+            ></textarea>
+          </div>
+
+          <hr class="my-4" />
+
+          <!-- VENUE INFORMATION -->
+          <h5 class="fw-semibold mb-2">Lokacija</h5>
+
+          <div class="col-md-6">
+            <label for="venueName" class="form-label">Ime prizorišča *</label>
+            <input
+              type="text"
+              id="venueName"
+              class="form-control"
+              [(ngModel)]="concert.venue.name"
+              name="venueName"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label for="venueAddress" class="form-label">Naslov *</label>
+            <input
+              type="text"
+              id="venueAddress"
+              class="form-control"
+              [(ngModel)]="concert.venue.address"
+              name="venueAddress"
+              required
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label for="venueCity" class="form-label">Mesto *</label>
+            <input
+              type="text"
+              id="venueCity"
+              class="form-control"
+              [(ngModel)]="concert.venue.city"
+              name="venueCity"
+              required
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label for="venueCountry" class="form-label">Država *</label>
+            <input
+              type="text"
+              id="venueCountry"
+              class="form-control"
+              [(ngModel)]="concert.venue.country"
+              name="venueCountry"
+              required
+            />
+          </div>
+
+          <div class="col-md-4">
+            <label for="coords" class="form-label">Koordinate *</label>
+            <input
+              type="text"
+              id="coords"
+              class="form-control"
+              [(ngModel)]="coordinatesInput"
+              name="coords"
+              placeholder="46.0569, 14.5058"
+              required
+            />
+          </div>
+
+          <hr class="my-4" />
+
+          <!-- VRSTE VSTOPNIC -->
+          <h5 class="fw-semibold mb-2">Vrste vstopnic *</h5>
+          <div class="col-12">
+            <div *ngFor="let ticket of concert.ticketTypes; let i = index" class="ticket-type-row">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                  <label class="form-label">Tip vstopnice</label>
+                  <select
+                    class="form-select"
+                    [(ngModel)]="ticket.type"
+                    [name]="'ticketType' + i"
+                    required
+                  >
+                    <option value="">Izberi tip...</option>
+                    <option *ngFor="let type of ticketTypeOptions" [value]="type">
+                      {{ type }}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Cena (€)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="ticket.price"
+                    [name]="'ticketPrice' + i"
+                    min="0"
+                    step="0.01"
+                    required
+                  />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Razpoložljive</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="ticket.available"
+                    [name]="'ticketAvailable' + i"
+                    min="0"
+                    required
+                  />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Skupaj</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="ticket.total"
+                    [name]="'ticketTotal' + i"
+                    min="1"
+                    required
+                  />
+                </div>
+                <div class="col-md-2 text-end">
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="removeTicketType(i)"
+                  >
+                    Odstrani
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm mt-2"
+              (click)="addTicketType()"
+            >
+              + Dodaj vrsto vstopnice
+            </button>
+          </div>
+
+          <hr class="my-4" />
+
+          <!-- PREVOZNE MOŽNOSTI -->
+          <h5 class="fw-semibold mb-2">Prevozne možnosti</h5>
+          <div class="col-12">
+            <div
+              *ngFor="let transport of concert.transportOptions; let ti = index"
+              class="transport-line mb-3"
+            >
+              <div class="row g-2 mb-2">
+                <div class="col-md-4">
+                  <label class="form-label">Ime linije</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="transport.lineName"
+                    [name]="'transportName' + ti"
+                    placeholder="Avtobus 1"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Cena (€)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="transport.price"
+                    [name]="'transportPrice' + ti"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Razpoložljiva</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="transport.available"
+                    [name]="'transportAvailable' + ti"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Skupaj</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    [(ngModel)]="transport.total"
+                    [name]="'transportTotal' + ti"
+                    min="1"
+                  />
+                </div>
+                <div class="col-md-1 text-end">
+                  <label class="form-label">&nbsp;</label>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm w-100"
+                    (click)="removeTransportLine(ti)"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div class="ms-3">
+                <label class="form-label fw-semibold">Postaje:</label>
+                <div
+                  *ngFor="let stop of transport.stops; let si = index"
+                  class="row g-2 align-items-end mb-2"
+                >
+                  <div class="col-md-4">
+                    <input
+                      type="text"
+                      class="form-control"
+                      [(ngModel)]="stop.city"
+                      [name]="'stopCity' + ti + '_' + si"
+                      placeholder="Mesto"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      type="text"
+                      class="form-control"
+                      [(ngModel)]="stop.address"
+                      [name]="'stopAddress' + ti + '_' + si"
+                      placeholder="Naslov postaje"
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <input
+                      type="time"
+                      class="form-control"
+                      [(ngModel)]="stop.departureTime"
+                      [name]="'stopTime' + ti + '_' + si"
+                    />
+                  </div>
+                  <div class="col-md-1 text-end">
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      (click)="removeStop(ti, si)"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm"
+                  (click)="addStop(ti)"
+                >
+                  + Dodaj postajo
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm"
+              (click)="addTransportLine()"
+            >
+              + Dodaj prevozno linijo
+            </button>
+          </div>
+
+          <hr class="my-4" />
+
+          <h5 class="fw-semibold mb-3"><i class="bi bi-stars"></i> AI Generiranje vsebine</h5>
+          <div class="col-12">
+            <div class="alert alert-info" role="alert">
+              <i class="bi bi-info-circle"></i>
+              <strong>Pozor:</strong> Pred AI generiranjem najprej izpolnite vse osnovne podatke
+              (naslov, izvajalci, žanr, lokacija, datum, prevoz ...).
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card border-primary">
+              <div class="card-body">
+                <h6 class="card-title"><i class="bi bi-file-text"></i> Generiraj opis koncerta</h6>
+                <p class="card-text small text-muted">
+                  AI bo ustvaril privlačen opis na podlagi naslova, izvajalcev, žanra in lokacije.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-primary w-100"
+                  (click)="generateDescription()"
+                  [disabled]="aiGeneratingDescription || loading"
+                >
+                  <span
+                    *ngIf="aiGeneratingDescription"
+                    class="spinner-border spinner-border-sm me-2"
+                  ></span>
+                  <i *ngIf="!aiGeneratingDescription" class="bi bi-magic me-2"></i>
+                  {{ aiGeneratingDescription ? 'Generiranje...' : 'Generiraj opis z AI' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card border-success">
+              <div class="card-body">
+                <h6 class="card-title">
+                  <i class="bi bi-calendar-event"></i> Generiraj program koncerta
+                </h6>
+                <p class="card-text small text-muted">
+                  AI bo ustvaril program s časovnico na podlagi žanra, lokacije in prevoza (RAG).
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-success w-100"
+                  (click)="generateProgram()"
+                  [disabled]="aiGeneratingProgram || loading"
+                >
+                  <span
+                    *ngIf="aiGeneratingProgram"
+                    class="spinner-border spinner-border-sm me-2"
+                  ></span>
+                  <i *ngIf="!aiGeneratingProgram" class="bi bi-robot me-2"></i>
+                  {{ aiGeneratingProgram ? 'Generiranje...' : 'Generiraj program z AI' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <div class="col-12 text-center mt-4">
+            <button
+              type="submit"
+              class="btn btn-primary px-4"
+              [disabled]="loading || !concertForm.valid"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              Shrani koncert
+            </button>
+            <button type="button" class="btn btn-outline-secondary ms-2" (click)="resetForm()">
+              Počisti
+            </button>
+            <button class="btn btn-primary" (click)="goBack()">Nazaj</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

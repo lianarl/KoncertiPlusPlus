@@ -1,0 +1,80 @@
+<main class="container mt-5 mb-5 min-vh-100">
+  <div class="container py-5">
+    <div class="card border-0 shadow-sm p-4">
+      <h2 class="fw-bold mb-4 text-center">Dodaj novega izvajalca</h2>
+
+      <!-- Success/Error Messages -->
+      <div *ngIf="success" class="alert alert-success" role="alert">
+        <i class="bi bi-check-circle"></i> {{ success }}
+      </div>
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> {{ error }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #artistForm="ngForm">
+        <div class="row g-3">
+          <!-- Artist Name -->
+          <div class="col-12">
+            <label for="artistName" class="form-label">Ime izvajalca *</label>
+            <input
+              type="text"
+              id="artistName"
+              class="form-control"
+              [(ngModel)]="artist.name"
+              name="artistName"
+              placeholder="Npr. Louis Tomlinson"
+              required
+            />
+          </div>
+
+          <!-- Genre Selection -->
+          <div class="col-12">
+            <label for="genre" class="form-label">Žanr *</label>
+            <select
+              id="genre"
+              class="form-select"
+              multiple
+              size="5"
+              (change)="onGenreChange($event)"
+              required
+            >
+              <option *ngFor="let genre of genreOptions" [value]="genre">{{ genre }}</option>
+            </select>
+            <small class="text-muted">Držite Ctrl/Cmd za izbiro več žanrov</small>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="col-12">
+            <label for="artistImage" class="form-label">Slika izvajalca</label>
+            <input
+              type="file"
+              id="artistImage"
+              class="form-control"
+              (change)="onImageSelected($event)"
+              accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+            />
+            <small class="text-muted">
+              Formati: JPEG, PNG, GIF, WebP (max 10MB). Če ne izberete slike, bo uporabljena
+              privzeta.
+            </small>
+            <div *ngIf="imagePreview" class="mt-2">
+              <img [src]="imagePreview" alt="Preview" class="img-thumbnail preview-image" />
+            </div>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-primary px-4" [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              Shrani izvajalca
+            </button>
+            <button type="button" class="btn btn-outline-secondary ms-2" (click)="resetForm()">
+              Počisti
+            </button>
+            <button class="btn btn-primary" (click)="goBack()">Nazaj</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

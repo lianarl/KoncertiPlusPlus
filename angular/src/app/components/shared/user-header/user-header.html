@@ -1,0 +1,62 @@
+<!-- HEADER v partialu -->
+<header>
+  <nav class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" routerLink="/">Koncerti.net - Improved</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          @if (isAdmin) {
+            <li class="nav-item">
+              <a class="nav-link text-warning fw-semibold" routerLink="/admin">
+                <i class="bi bi-shield-lock"></i> Admin
+              </a>
+            </li>
+          }
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/db">DB</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/concerts">Ponudba koncertov</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/artists">Izvajalci</a>
+          </li>
+
+          @if (isLoggedIn) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/profile-view">Moj profil</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/profile-view" fragment="tickets">Moje vstopnice</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/profile-view" fragment="artists">
+                Moji priljubljeni izvajalci
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-danger" (click)="logout()" style="cursor: pointer">
+                Odjavi se
+              </a>
+            </li>
+          } @else {
+            <li class="nav-item">
+              <a class="nav-link text-primary" routerLink="/login">Prijavi se</a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

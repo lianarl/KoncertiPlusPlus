@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - index</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header>
+      <nav class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold text-primary" href="index.html">Koncerti.net - Improved</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="concert_list.html">Ponudba aranžmajev</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="concert_list.html">Ponudba vstopnic</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="profile.html">Priljubljeni</a></li>
+              <li class="nav-item"><a class="nav-link" href="profile.html">Moje vstopnice</a></li>
+              <li class="nav-item"><a class="nav-link" href="profile.html">Moj profil</a></li>
+              <li class="nav-item">
+                <a class="nav-link text-primary" href="login.html">Prijavi se</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mt-4">
+      <!-- p5-5 da ne gre pod header nav-->
+      <!-- Search bar -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="Poišči aranžma ali vstopnico, ki te zanima"
+            />
+            <button class="btn btn-primary">Išči</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured concert (hero banner) -->
+      <section class="featured-concert mb-5">
+        <div class="card border-0 shadow-sm">
+          <div class="row g-0">
+            <div class="col-md-7 bg-primary text-white d-flex align-items-center p-5">
+              <div>
+                <h2 class="fw-bold">Louis Tomlinson dinamicno vse od tega,</h2>
+                <p>World Tour 2026</p>
+                <a href="#" class="btn btn-light fw-semibold">Vstopnice</a>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <img src="img/hero.jpg" class="img-fluid rounded-end" alt="Louis Tomlinson Tour" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spotify recommendation section -->
+      <section class="spotify-section mb-5 p-4 bg-light rounded text-center shadow-sm">
+        <h5 class="mb-3">Želiš najti nove izvajalce?</h5>
+        <p>Poveži Spotify in bomo priporočali izvajalce, ki jih boste oboževali.</p>
+        <a href="profile.html" class="btn btn-success">Poveži Spotify</a>
+      </section>
+
+      <section class="favorites mb-5">
+        <h4 class="mb-4 fw-bold">
+          Predlagani AI (V primeru da je prijavljen uporabnik in povezan z Spotify) dinamicno
+        </h4>
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">I Prevail</h6>
+                  <p class="text-muted small mb-0">Petek, 11.10.2026 • Dunaj</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Beth Hart</h6>
+                  <p class="text-muted small mb-0">Sobota, 5.5.2026 • Padova</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Franz Ferdinand</h6>
+                  <p class="text-muted small mb-0">Nedelja, 10.4.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favorite concerts -->
+      <section class="favorites mb-5">
+        <h4 class="mb-4 fw-bold">Priljubljeno (GLOBALNO) dinamicno</h4>
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">I Prevail</h6>
+                  <p class="text-muted small mb-0">Petek, 11.10.2026 • Dunaj</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Beth Hart</h6>
+                  <p class="text-muted small mb-0">Sobota, 5.5.2026 • Padova</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Franz Ferdinand</h6>
+                  <p class="text-muted small mb-0">Nedelja, 10.4.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Ponudba aranžmajev -->
+      <section class="favorites mb-5">
+        <h4 class="mb-4 fw-bold">Ponudba aranžmajev dinamicno</h4>
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Pentatonix</h6>
+                  <p class="text-muted small mb-0">Četrtek, 10.10.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">I Prevail</h6>
+                  <p class="text-muted small mb-0">Petek, 11.10.2026 • Dunaj</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Beth Hart</h6>
+                  <p class="text-muted small mb-0">Sobota, 5.5.2026 • Padova</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="placeholder-glow">
+                  <div class="index-img placeholder col-12 mb-3 bg-primary"></div>
+                  <h6 class="card-title">Franz Ferdinand</h6>
+                  <p class="text-muted small mb-0">Nedelja, 10.4.2026 • Gradec</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="text-center mb-2 fw-bold">Pogosto zastavljena vprašanja</h1>
+      <p class="text-center text-muted mb-5">
+        Odgovori na najpogostejša vprašanja naših uporabnikov
+      </p>
+
+      <div class="accordion" id="faqAccordion">
+        @for (faq of faqs; track $index) {
+          <div class="accordion-item border rounded mb-3 shadow-sm">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button fw-semibold"
+                [class.collapsed]="!faq.open"
+                type="button"
+                (click)="toggleFaq($index)"
+                [attr.aria-expanded]="faq.open"
+              >
+                {{ faq.question }}
+              </button>
+            </h2>
+            <div class="accordion-collapse collapse" [class.show]="faq.open">
+              <div class="accordion-body text-muted">
+                {{ faq.answer }}
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="text-center mt-5">
+        <p class="text-muted">Niste našli odgovora na svoje vprašanje?</p>
+        <a routerLink="/contacts" class="btn btn-primary">Kontaktirajte nas</a>
+        <p>
+          Ali nas želiš kontaktirati neposredno?
+          <a href="mailto:onboarding@koncerti.live" class="text-primary fw-semibold"
+            >onboarding&#64;koncerti.live</a
+          >
+        </p>
+      </div>
+      <button class="btn btn-primary" (click)="goBack()">Nazaj</button>
+    </div>
+  </div>
+</div>

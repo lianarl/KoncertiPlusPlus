@@ -1,0 +1,72 @@
+<main class="flex-grow-1 py-5 min-vh-100">
+  <div class="container min-vh-100">
+    <h1>🗄️ Database Management</h1>
+    <p class="subtitle">Koncerti.net - Upravljanje podatkovne baze</p>
+
+    <div class="section">
+      <h2>🗑️ Izbris podatkov</h2>
+      <p>Izbriše vse podatke iz podatkovne baze. <strong>Ta operacija je nepovratna!</strong></p>
+      <button class="btn-danger" (click)="resetDatabase()" [disabled]="loading">
+        {{ loading ? 'Obdelavam...' : 'Izbriši vse podatke' }}
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>📥 Uvoz hard-coded podatkov</h2>
+      <p>
+        Najprej izbriše vse podatke iz baze in nato uvozi
+        <strong>ročno napisane, popolne</strong> testne podatke. Vsak zapis vsebuje vse potrebne
+        podatke in relacije.
+      </p>
+      <ul style="text-align: left; margin: 10px auto; max-width: 600px">
+        <li>1 admin uporabnik + 30 uporabnikov</li>
+        <li>30 slovenskih in tujih artistov (Joker Out, Magnifico, Arctic Monkeys...)</li>
+        <li>30 koncertov s popolnimi podatki (vstopnice, transport, opisi)</li>
+        <li>100 vstopnic (različni tipi, plačila, loyalty points)</li>
+        <li>150 sporočil v chat-ih</li>
+        <li>300 kontaktnih obrazcev</li>
+        <li>Analytics podatki na osnovi realnih številk</li>
+        <li>2 Blueprint zapise</li>
+      </ul>
+      <button class="btn-success" (click)="importHardcodedData()" [disabled]="loading">
+        {{ loading ? 'Obdelavam...' : 'Uvozi hard-coded podatke' }}
+      </button>
+    </div>
+
+    <!--<div class="section">
+      <h2>📥 Uvoz začetnih podatkov (Random)</h2>
+      <p>
+        Najprej izbriše vse podatke iz baze in nato uvozi <strong>random generirane</strong> testne
+        podatke (uporabniki, izvajalci, koncerti, vstopnice).
+      </p>
+      <button class="btn-success" (click)="importData()" [disabled]="loading">
+        {{ loading ? 'Obdelavam...' : 'Uvozi random podatke' }}
+      </button>
+    </div>-->
+
+    <!-- Loading spinner -->
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p style="margin-top: 10px; color: #666">Obdelavam...</p>
+      </div>
+    }
+    <!-- Success/Error message -->
+    @if (message) {
+      <div
+        id="message"
+        class="message"
+        [ngClass]="{
+          success: messageType === 'success',
+          error: messageType === 'error',
+        }"
+      >
+        {{ message }}
+      </div>
+    }
+
+    <div class="back-link">
+      <a routerLink="/">← Nazaj na HOME</a>
+    </div>
+  </div>
+</main>

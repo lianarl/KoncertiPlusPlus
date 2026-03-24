@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin</title>
+  </head>
+
+  <body class="bg-light">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand fw-bold text-primary" href="index.html"> Koncerti.net - Improved </a>
+        <div class="d-flex align-items-center gap-2">
+          <a href="index.html" class="btn btn-outline-primary btn-sm">Nazaj na stran</a>
+          <a href="#" class="btn btn-danger btn-sm">Odjava</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container-fluid mt-5">
+      <div class="row">
+        <!-- Sidebar -->
+        <aside class="col-md-3 col-lg-2 bg-white border-end p-3">
+          <h5 class="fw-semibold mb-3">
+            Administracija (Vse to gre dinamično kar je spodaj, maske še za uporabnike, lokacije,
+            vstopnice) statistika in koncerti so že glej desno
+          </h5>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link text-dark">📊 Statistika</a></li>
+            <li class="nav-item mb-2">
+              <a href="admin_concert_list.html" class="nav-link text-dark">🎤 Koncerti</a>
+            </li>
+            <li class="nav-item mb-2">
+              <a href="admin_artist_list.html" class="nav-link text-dark">🏟️ Izvajalci</a>
+            </li>
+            <li class="nav-item mb-2">
+              <a href="admin_tickets_sold.html" class="nav-link text-dark">🎟️ Prodane vstopnice</a>
+            </li>
+            <li class="nav-item">
+              <a href="admin_user_list.html" class="nav-link text-dark">👥 Uporabniki</a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Dashboard content -->
+        <section class="col-md-9 col-lg-10 px-4">
+          <h2 class="fw-bold mb-4 mt-3">Pregled prodaje in koncertov (dinamično bo graf)</h2>
+
+          <!-- KPI cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-lg-3">
+              <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                  <h6 class="text-muted mb-1">Skupna prodaja</h6>
+                  <h3 class="fw-bold">12,430 €</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                  <h6 class="text-muted mb-1">Št. koncertov</h6>
+                  <h3 class="fw-bold">18</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                  <h6 class="text-muted mb-1">Prodane vstopnice</h6>
+                  <h3 class="fw-bold">842</h3>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="card text-center border-0 shadow-sm">
+                <div class="card-body">
+                  <h6 class="text-muted mb-1">Aktivni uporabniki</h6>
+                  <h3 class="fw-bold">135</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart placeholder -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">Prodaja po mesecih (dinamično)</div>
+            <div class="card-body">
+              <canvas id="salesChart" height="120">[Graf bo tukaj]</canvas>
+            </div>
+          </div>
+
+          <!-- Concert management -->
+          <div class="card border-0 shadow-sm mb-5">
+            <div
+              class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+            >
+              <div class="flex-grow-1 text-start">
+                <span>Upravljanje koncertov (Spodnja tabela gre dinamično noter)</span>
+              </div>
+
+              <div class="flex-grow-1 d-flex justify-content-center">
+                <!-- Search bar (sredina) -->
+                <div class="input-bar input-group input-group-sm">
+                  <input
+                    type="text"
+                    id="concertSearch"
+                    class="form-control"
+                    placeholder="Išči koncert..."
+                  />
+                  <button class="btn btn-outline-secondary" id="clearSearch">✖</button>
+                </div>
+              </div>
+
+              <div class="flex-grow-1 d-flex justify-content-end">
+                <a href="admin_add_concert.html" class="btn btn-primary btn-sm">+ Dodaj koncert</a>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Izvajalec</th>
+                    <th>Mesto</th>
+                    <th>Datum</th>
+                    <th>Cena</th>
+                    <th>Razpoložljivost</th>
+                    <th>Akcije</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Louis Tomlinson</td>
+                    <td>Gradec</td>
+                    <td>10.10.2026</td>
+                    <td>45-200 €</td>
+                    <td>120 / 500</td>
+                    <td>
+                      <a href="admin_add_concert.html" class="btn btn-outline-secondary btn-sm"
+                        >Uredi</a
+                      >
+                      <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                      <a href="chat.html" class="btn btn-outline-primary btn-sm">Pogovor</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Beth Hart</td>
+                    <td>Padova</td>
+                    <td>05.05.2026</td>
+                    <td>38-150 €</td>
+                    <td>392 / 500</td>
+                    <td>
+                      <button class="btn btn-outline-secondary btn-sm">Uredi</button>
+                      <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                      <a href="chat.html" class="btn btn-outline-primary btn-sm">Pogovor</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>I Prevail</td>
+                    <td>Dunaj</td>
+                    <td>11.10.2026</td>
+                    <td>45-200 €</td>
+                    <td>221 / 600</td>
+                    <td>
+                      <button class="btn btn-outline-secondary btn-sm">Uredi</button>
+                      <button class="btn btn-outline-danger btn-sm">Izbriši</button>
+                      <a href="chat.html" class="btn btn-outline-primary btn-sm">Pogovor</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <nav aria-label="Strani koncertov" class="mt-5">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link" href="#">Prejšnja</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Naslednja</a></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+
+    <!-- Optional: Chart.js mock 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById("salesChart");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun"],
+          datasets: [
+            {
+              label: "Prodaja (€)",
+              data: [1200, 1800, 2400, 2100, 2800, 3200],
+              borderColor: "#0d6efd",
+              tension: 0.3,
+            },
+          ],
+        },
+        options: { responsive: true, maintainAspectRatio: false },
+      });
+    </script>-->
+    <!-- Search functionality 
+    <script>
+      const searchInput = document.getElementById("concertSearch");
+      const clearBtn = document.getElementById("clearSearch");
+      const rows = document.querySelectorAll("#concertTable tbody tr");
+
+      searchInput.addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(query) ? "" : "none";
+        });
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        rows.forEach(row => row.style.display = "");
+      });
+    </script>-->
+  </body>
+</html>

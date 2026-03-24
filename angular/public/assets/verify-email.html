@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Potrditev Email Naslova - Koncerti.net</title>
+  </head>
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-grow-1 d-flex align-items-center justify-content-center">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+              <div id="loadingSection" class="text-center">
+                <div class="spinner-border text-primary mb-3" role="status">
+                  <span class="visually-hidden">Preverjanje...</span>
+                </div>
+                <h4>Preverjam email...</h4>
+                <p class="text-muted">Prosimo počakajte</p>
+              </div>
+
+              <div id="successSection" class="d-none text-center">
+                <div class="text-success mb-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    fill="currentColor"
+                    class="bi bi-check-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-success mb-3">Email uspešno potrjen! ✅</h3>
+                <p class="mb-4" id="successMessage">Vaš račun je zdaj aktiven.</p>
+                <div class="d-grid gap-2">
+                  <a href="login.html" class="btn btn-primary">Prijavi se</a>
+                  <a href="index.html" class="btn btn-outline-secondary">Na začetno stran</a>
+                </div>
+              </div>
+
+              <div id="errorSection" class="d-none text-center">
+                <div class="text-danger mb-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="64"
+                    height="64"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="text-danger mb-3">Napaka pri potrjevanju ❌</h3>
+                <div class="alert alert-danger" id="errorMessage">
+                  Prišlo je do napake pri potrjevanju email naslova.
+                </div>
+                <div class="d-grid gap-2">
+                  <a href="register.html" class="btn btn-primary">Registriraj se ponovno</a>
+                  <a href="login.html" class="btn btn-outline-secondary">Prijavi se</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white text-center py-4 border-top mt-auto">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script>
+      // Pridobi token iz URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+
+      const loadingSection = document.getElementById('loadingSection');
+      const successSection = document.getElementById('successSection');
+      const errorSection = document.getElementById('errorSection');
+      const errorMessage = document.getElementById('errorMessage');
+      const successMessage = document.getElementById('successMessage');
+
+      // Če token ne obstaja, prikaži napako
+      if (!token) {
+        loadingSection.classList.add('d-none');
+        errorSection.classList.remove('d-none');
+        errorMessage.textContent =
+          'Verification token manjka. Prosimo, uporabite povezavo iz emaila.';
+      } else {
+        // Pošlji zahtevo za verifikacijo
+        verifyEmail(token);
+      }
+
+      async function verifyEmail(token) {
+        try {
+          const response = await fetch(`/api/auth/verify-email?token=${token}`);
+          const data = await response.json();
+
+          loadingSection.classList.add('d-none');
+
+          if (response.ok && data.success) {
+            // Succ
+            successSection.classList.remove('d-none');
+            successMessage.textContent =
+              data.message || 'Vaš račun je zdaj aktiven. Zdaj se lahko prijavite!';
+          } else {
+            // Napaka
+            errorSection.classList.remove('d-none');
+            errorMessage.textContent = data.message || 'Napaka pri potrjevanju emaila.';
+          }
+        } catch (error) {
+          console.error('Verification error:', error);
+          loadingSection.classList.add('d-none');
+          errorSection.classList.remove('d-none');
+          errorMessage.textContent =
+            'Napaka pri povezavi s strežnikom. Prosimo, poskusite ponovno.';
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+.concert-detail-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.concert-meta i {
+  margin-right: 10px;
+}
+
+.stats .badge {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin - dodaj koncert</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+        <a href="admin_dashboard.html" class="btn btn-outline-primary btn-sm">Nazaj na dashboard</a>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container flex-grow-1 mt-5 mb-5">
+      <div class="card border-0 shadow-sm p-4">
+        <h2 class="fw-bold mb-4 text-center">Dodaj nov koncert</h2>
+
+        <form id="addConcertForm" novalidate>
+          <div class="row g-3">
+            <!-- OSNOVNE INFORMACIJE -->
+            <h5 class="fw-semibold mt-4 mb-2">Osnovne informacije</h5>
+
+            <div class="col-md-8">
+              <label for="concertTitle" class="form-label">Naslov koncerta *</label>
+              <input
+                type="text"
+                id="concertTitle"
+                name="concertTitle"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="status" class="form-label">Status</label>
+              <select id="status" name="status" class="form-select">
+                <option value="active" selected>Active</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="sold-out">Sold Out</option>
+                <option value="past">Past</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="artistInput" class="form-label">Izvajalci *</label>
+              <div class="input-group mb-2">
+                <input
+                  type="text"
+                  id="artistInput"
+                  class="form-control"
+                  placeholder="Vnesite ime izvajalca in pritisnite Enter..."
+                  list="artistSuggestions"
+                />
+                <button type="button" class="btn btn-outline-primary" id="addArtistBtn">
+                  + Dodaj
+                </button>
+              </div>
+              <datalist id="artistSuggestions"></datalist>
+              <div id="selectedArtists" class="d-flex flex-wrap gap-2 mb-2"></div>
+              <small class="text-muted"
+                >Dodajte izvajalce. Če izvajalec ne obstaja v bazi, bo samodejno ustvarjen.</small
+              >
+            </div>
+
+            <div class="col-12">
+              <label for="concertImage" class="form-label">Slika koncerta</label>
+              <input
+                type="file"
+                id="concertImage"
+                name="image"
+                class="form-control"
+                accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+              />
+              <small class="text-muted"
+                >Formati: JPEG, PNG, GIF, WebP (max 10MB). Če ne izberete slike, bo uporabljena
+                privzeta.</small
+              >
+              <div id="imagePreview" class="mt-2"></div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="date" class="form-label">Datum in čas *</label>
+              <input type="datetime-local" id="date" name="date" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="genre" class="form-label">Žanr *</label>
+              <select id="genre" name="genre" class="form-select" multiple size="3" required>
+                <option value="rock">Rock</option>
+                <option value="pop">Pop</option>
+                <option value="metal">Metal</option>
+                <option value="electronic">Electronic</option>
+                <option value="jazz">Jazz</option>
+                <option value="classical">Classical</option>
+                <option value="hip-hop">Hip Hop</option>
+                <option value="folk">Folk</option>
+                <option value="indie">Indie</option>
+                <option value="other">Other</option>
+              </select>
+              <small class="text-muted">Držite Ctrl/Cmd za izbiro več žanrov</small>
+            </div>
+
+            <div class="col-md-6">
+              <label for="featured" class="form-label">Izpostavljen koncert</label>
+              <select id="featured" name="featured" class="form-select">
+                <option value="false" selected>Ne</option>
+                <option value="true">Da</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="description" class="form-label">Opis koncerta *</label>
+              <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                rows="4"
+                required
+                placeholder="Vnesite podroben opis koncerta..."
+              ></textarea>
+            </div>
+
+            <div class="col-12">
+              <label for="programKoncerta" class="form-label">Program koncerta *</label>
+              <textarea
+                id="programKoncerta"
+                name="programKoncerta"
+                class="form-control"
+                rows="4"
+                required
+                placeholder="Vnesite program koncerta..."
+              ></textarea>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- VENUE INFORMATION -->
+            <h5 class="fw-semibold mb-2">Lokacija</h5>
+
+            <div class="col-md-6">
+              <label for="venueName" class="form-label">Ime prizorišča *</label>
+              <input type="text" id="venueName" name="venueName" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label for="venueAddress" class="form-label">Naslov *</label>
+              <input
+                type="text"
+                id="venueAddress"
+                name="venueAddress"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="venueCity" class="form-label">Mesto *</label>
+              <input type="text" id="venueCity" name="venueCity" class="form-control" required />
+            </div>
+
+            <div class="col-md-4">
+              <label for="venueCountry" class="form-label">Država *</label>
+              <input
+                type="text"
+                id="venueCountry"
+                name="venueCountry"
+                class="form-control"
+                value="Slovenia"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label for="coords" class="form-label">Koordinate *</label>
+              <input
+                type="text"
+                id="coords"
+                name="coords"
+                class="form-control"
+                placeholder="46.0569, 14.5058"
+                required
+              />
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- VRSTE VSTOPNIC -->
+            <h5 class="fw-semibold mb-2">Vrste vstopnic *</h5>
+            <div class="col-12">
+              <div id="ticketTypesContainer" class="mb-3">
+                <div class="row g-2 align-items-end ticket-type">
+                  <div class="col-md-3">
+                    <label class="form-label">Tip vstopnice</label>
+                    <select class="form-select ticket-type-name" required>
+                      <option value="">Izberi tip...</option>
+                      <option value="standard">Standard</option>
+                      <option value="vip">VIP</option>
+                      <option value="standing">Standing</option>
+                      <option value="seated">Seated</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label">Cena (€)</label>
+                    <input
+                      type="number"
+                      class="form-control ticket-price"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <label class="form-label">Razpoložljive</label>
+                    <input type="number" class="form-control ticket-available" min="0" required />
+                  </div>
+                  <div class="col-md-2">
+                    <label class="form-label">Skupaj</label>
+                    <input type="number" class="form-control ticket-total" min="1" required />
+                  </div>
+                  <div class="col-md-2 text-end">
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-ticket">
+                      Odstrani
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="addTicketTypeBtn">
+                + Dodaj vrsto vstopnice
+              </button>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- PREVOZNE POSTAJE -->
+            <h5 class="fw-semibold mb-2">Prevozne možnosti</h5>
+            <div class="col-12">
+              <div id="transportLinesContainer" class="mb-3">
+                <div class="transport-line border rounded p-3 mb-3">
+                  <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                      <label class="form-label">Ime linije</label>
+                      <input
+                        type="text"
+                        class="form-control transport-line-name"
+                        placeholder="Avtobus 1"
+                      />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Cena (€)</label>
+                      <input
+                        type="number"
+                        class="form-control transport-price"
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label">Razpoložljiva</label>
+                      <input
+                        type="number"
+                        class="form-control transport-available"
+                        min="0"
+                        value="50"
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label">Skupaj</label>
+                      <input
+                        type="number"
+                        class="form-control transport-total"
+                        min="1"
+                        value="50"
+                      />
+                    </div>
+                    <div class="col-md-1 text-end">
+                      <label class="form-label">&nbsp;</label>
+                      <button
+                        type="button"
+                        class="btn btn-outline-danger btn-sm w-100 remove-transport-line"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                  <div class="transport-stops-container">
+                    <label class="form-label fw-semibold">Postaje:</label>
+                    <div class="row g-2 align-items-end transport-stop mb-2">
+                      <div class="col-md-4">
+                        <input
+                          type="text"
+                          class="form-control transport-city"
+                          placeholder="Mesto"
+                        />
+                      </div>
+                      <div class="col-md-4">
+                        <input
+                          type="text"
+                          class="form-control transport-address"
+                          placeholder="Naslov postaje"
+                        />
+                      </div>
+                      <div class="col-md-3">
+                        <input type="time" class="form-control transport-time" value="18:00" />
+                      </div>
+                      <div class="col-md-1 text-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm remove-stop">
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-outline-secondary btn-sm add-stop">
+                    + Dodaj postajo
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="addTransportLineBtn">
+                + Dodaj prevozno linijo
+              </button>
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="col-12 text-center mt-4">
+              <button type="submit" class="btn btn-primary px-4">Shrani koncert</button>
+              <button type="reset" class="btn btn-outline-secondary ms-2">Počisti</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script src="../js/admin_add_concert.js"></script>
+  </body>
+</html>

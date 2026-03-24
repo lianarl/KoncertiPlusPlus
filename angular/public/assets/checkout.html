@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - nakup</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container py-5 flex-grow-1">
+      <div class="row g-4">
+        <!--Povzetek narocila -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3">Povzetek naročila</h4>
+
+            <!-- koncert info -->
+            <div class="d-flex align-items-center mb-3">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Koncert slika"
+                class="img-fluid rounded me-3"
+                width="100"
+              />
+              <div>
+                <h5 class="mb-1">Louis Tomlinson - World Tour</h5>
+                <p class="text-muted small mb-0">Gradec, Avstrija — 10.10.2026</p>
+                <p class="text-muted small mb-0">Vstopna točka <strong>Ljubljana</strong></p>
+                <p class="text-muted small mb-0">
+                  Vrsta aranžmaja
+                  <strong>samo vstopnica + pozicija / samo prevoz / prevoz + pozicija</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- cene in kolicina -->
+            <div class="border rounded p-3 mb-3 bg-light">
+              <!-- kolicina -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted">Število vstopnic:</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  id="ticketQuantity"
+                  class="form-control form-control-sm w-auto text-center"
+                />
+              </div>
+
+              <!-- cene -->
+              <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item d-flex justify-content-between">
+                  <span>Cena na vstopnico</span> <span>€60.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                  <span>Strošek obdelave</span> <span>€3.00</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between fw-bold">
+                  <span>Skupaj</span> <span id="totalPrice">€63.00</span>
+                </li>
+              </ul>
+
+              <!-- tocke zvestobe -->
+              <div class="border rounded p-3 bg-white">
+                <h6 class="fw-semibold mb-2">🎁 Uporabi točke zvestobe</h6>
+                <p class="small text-muted mb-2">
+                  Na voljo imaš: <strong>120 točk</strong> (vrednost €6.00)
+                </p>
+
+                <div class="form-check">
+                  <input type="checkbox" id="useLoyalty" class="form-check-input" />
+                  <label for="useLoyalty" class="form-check-label small">
+                    <!-- ob kliku spremeni gor ceno-->
+                    Želim unovčiti točke zvestobe pri tem nakupu.
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 
+            <div class="alert alert-info small mb-0">
+              💡 Plačilo z <strong>blockchainom</strong> prinaša
+              <strong>5% popust</strong> in vstopnico.
+            </div>-->
+          </div>
+        </div>
+
+        <!-- Plačilo -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3">Izberi način plačila</h4>
+
+            <form id="checkoutForm" novalidate>
+              <!-- nacin placila -->
+              <ul class="nav nav-tabs mb-3" id="paymentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link active"
+                    id="stripe-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#stripe"
+                    type="button"
+                    role="tab"
+                  >
+                    💳 Kreditna kartica
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button
+                    class="nav-link"
+                    id="blockchain-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#blockchain"
+                    type="button"
+                    role="tab"
+                  >
+                    🪙 Blockchain
+                  </button>
+                </li>
+              </ul>
+
+              <div class="tab-content">
+                <!-- navadno placilo kreditna kartica -->
+                <div class="tab-pane fade show active" id="stripe" role="tabpanel">
+                  <div class="mb-3">
+                    <label for="cardNumber" class="form-label">Številka kartice</label>
+                    <input
+                      type="text"
+                      id="cardNumber"
+                      class="form-control"
+                      placeholder="1234 5678 9012 3456"
+                      required
+                    />
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="expiry" class="form-label">Veljavnost</label>
+                      <input
+                        type="text"
+                        id="expiry"
+                        class="form-control"
+                        placeholder="MM/YY"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="cvv" class="form-label">CVV</label>
+                      <input type="text" id="cvv" class="form-control" placeholder="123" required />
+                    </div>
+                  </div>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="pogojiUporabeStripe" />
+                    <label class="form-check-label" for="pogojiUporabeStripe"
+                      >Strinjam se s <a href="#" class="text-dark"> Pogoji uporabe</a>.</label
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                    Plačaj s kreditno kartico
+                  </button>
+                </div>
+
+                <!-- blockchainsko plačilo -->
+                <div class="tab-pane fade" id="blockchain" role="tabpanel">
+                  <p>
+                    Za nadaljevanje poveži svojo <strong>MetaMask</strong> denarnico in potrdi
+                    transakcijo.
+                  </p>
+                  <div class="text-center mb-3">
+                    <button type="button" class="btn btn-outline-primary w-100 mb-3">
+                      🔗 Poveži MetaMask
+                    </button>
+                    <input
+                      type="text"
+                      id="walletAddress"
+                      class="form-control text-center"
+                      placeholder="0x0000...1234"
+                      readonly
+                    />
+                  </div>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="pogojiUporabeBlockchain" />
+                    <label class="form-check-label" for="pogojiUporabeBlockchain"
+                      >Strinjam se s <a href="#" class="text-dark"> Pogoji uporabe</a>.</label
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">Plačaj z Blockchainom</button>
+                  <!--<small class="text-muted d-block text-center mt-2">
+                    Po uspešnem plačilu prejmeš NFT vstopnico 🎫
+                  </small>-->
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER v partialu -->
+    <footer class="bg-white text-center py-4 border-top mt-5">
+      <div class="container">
+        <p class="mb-1 small text-muted">
+          &copy; 2025 Koncerti.net - Improved — Powered by Blockchain & AI
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 small">
+          <a href="#" class="text-muted text-decoration-none">Pogoji uporabe</a>
+          <a href="#" class="text-muted text-decoration-none">Zasebnost</a>
+          <a href="#" class="text-muted text-decoration-none">FAQ</a>
+          <a href="#" class="text-muted text-decoration-none">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Upravljanje koncertov</h2>
+
+      <!-- Concert management -->
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Seznam koncertov</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <!-- Search bar -->
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="searchConcerts()"
+                class="form-control"
+                placeholder="Išči koncert..."
+              />
+              <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+            </div>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-end">
+            <a routerLink="/admin/add-concert" class="btn btn-primary btn-sm">+ Dodaj koncert</a>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        <!-- Table -->
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Izvajalec</th>
+                  <th>Naslov</th>
+                  <th>Mesto</th>
+                  <th>Datum</th>
+                  <th>Cena</th>
+                  <th>Razpoložljivost</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (concerts.length === 0) {
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Ni koncertov za prikaz</td>
+                  </tr>
+                }
+                @for (concert of concerts; track concert._id) {
+                  <tr>
+                    <td>
+                      @for (artist of concert.artists; track artist.name) {
+                        <span class="badge bg-secondary me-1">{{ artist.name || 'NA/N' }}</span>
+                      }
+                    </td>
+                    <td>{{ concert.title }}</td>
+                    <td>{{ concert.venue.city }}</td>
+                    <td>{{ concert.date | dateFormat }}</td>
+                    <td>
+                      €{{ getMinPrice(concert) | priceFormat }} - €{{
+                        getMaxPrice(concert) | priceFormat
+                      }}
+                    </td>
+                    <td>
+                      @if (concert.ticketTypes && concert.ticketTypes.length > 0) {
+                        @for (ticketType of concert.ticketTypes; track ticketType.type) {
+                          <div>
+                            <small>{{ ticketType.type }}: </small>
+                            <span
+                              [class]="ticketType.available > 50 ? 'text-success' : 'text-warning'"
+                            >
+                              {{ ticketType.available | numberFormat }} /
+                              {{ ticketType.total | numberFormat }}
+                              <small
+                                >({{ ticketType.available | percentage: ticketType.total }})</small
+                              >
+                            </span>
+                          </div>
+                        }
+                      } @else {
+                        <span class="text-muted">N/A</span>
+                      }
+                    </td>
+                    <td>
+                      <button
+                        class="btn btn-outline-danger btn-sm me-1"
+                        (click)="deleteConcert(concert._id)"
+                      >
+                        Izbriši
+                      </button>
+                      <a
+                        [routerLink]="['/chat', concert._id]"
+                        class="btn btn-outline-primary btn-sm"
+                      >
+                        Pogovor
+                      </a>
+                      <a
+                        [routerLink]="['/chat/vip', concert._id]"
+                        class="btn btn-outline-primary btn-sm"
+                      >
+                        Pogovor VIP
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalConcerts"
+            [itemLabel]="'koncertov'"
+            [ariaLabel]="'Strani koncertov'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</main>

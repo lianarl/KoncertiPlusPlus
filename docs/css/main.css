@@ -1,0 +1,25 @@
+/*
+Tle importas css file ki ga rabis npr. "@import url("components/chat.css");"
+v htmlju mas potem sam link main.css*/
+
+/*  Base  */
+@import url('base/reset.css');
+
+/* Layout */
+
+/* Components */
+@import url('components/card.css');
+@import url('components/input_bar.css');
+@import url('components/chat.css');
+@import url('components/index_card.css');
+@import url('components/payment_notif.css');
+@import url('components/loading.css');
+@import url('components/skeleton.css');
+
+/* Pages */
+
+/* main.css */
+
+body {
+  padding-top: 35px; /* za header ker cene leze gor, ker je fixed */
+}

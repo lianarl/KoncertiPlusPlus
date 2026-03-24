@@ -1,0 +1,275 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Pregled orderjev</h2>
+
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Seznam orderjev</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="searchOrders()"
+                class="form-control"
+                placeholder="Išči uporabnika ali koncert..."
+              />
+              <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+            </div>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-end">
+            <select
+              [(ngModel)]="statusFilter"
+              (change)="searchOrders()"
+              class="form-select form-select-sm"
+              style="width: auto"
+            >
+              <option value="">Vsi statusi</option>
+              <option value="pending">Pending</option>
+              <option value="paid">Plačano</option>
+              <option value="cancelled">Preklicano</option>
+              <option value="expired">Poteklo</option>
+              <option value="failed">Neuspešno</option>
+            </select>
+          </div>
+        </div>
+
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Order ID</th>
+                  <th>Uporabnik</th>
+                  <th>Email</th>
+                  <th>Koncert</th>
+                  <th>Količina</th>
+                  <th>Skupna cena</th>
+                  <th>Valuta</th>
+                  <th>Status</th>
+                  <th>Datum naročila</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (orders.length === 0) {
+                  <tr>
+                    <td colspan="10" class="text-center text-muted py-4">Ni orderjev za prikaz</td>
+                  </tr>
+                }
+                @for (order of orders; track order._id) {
+                  <tr>
+                    <td>
+                      <small class="font-monospace">{{ order._id.substring(0, 8) }}...</small>
+                    </td>
+                    <td>{{ order.user?.username || 'N/A' }}</td>
+                    <td>{{ order.user?.email || 'N/A' }}</td>
+                    <td>{{ order.concert?.title || 'Izbrisan koncert' }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>€{{ getTotalPrice(order) | priceFormat }}</td>
+                    <td>{{ order.currency?.toUpperCase() }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusBadgeClass(order.status)">
+                        {{ getStatusText(order.status) }}
+                      </span>
+                    </td>
+                    <td>{{ order.createdAt | dateFormat }}</td>
+                    <td>
+                      <div class="btn-group btn-group-sm" role="group">
+                        <button
+                          class="btn btn-info btn-sm"
+                          (click)="viewOrderDetails(order)"
+                          title="Pregled"
+                        >
+                          👁️
+                        </button>
+                        @if (order.status === 'pending') {
+                          <button
+                            class="btn btn-success btn-sm"
+                            (click)="updateOrderStatus(order._id, 'paid')"
+                            title="Označi kot plačano"
+                          >
+                            ✓
+                          </button>
+                        }
+                        <button
+                          class="btn btn-danger btn-sm"
+                          (click)="deleteOrder(order._id)"
+                          title="Izbriši"
+                        >
+                          🗑️
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalOrders"
+            [itemLabel]="'orderjev'"
+            [ariaLabel]="'Strani orderjev'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Modal for order details -->
+@if (showModal && selectedOrder) {
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    style="background-color: rgba(0, 0, 0, 0.5)"
+    (click)="closeModal()"
+  >
+    <div class="modal-dialog modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Podrobnosti Orderja</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Order ID:</strong>
+              <p class="font-monospace">{{ selectedOrder._id }}</p>
+            </div>
+            <div class="col-md-6">
+              <strong>Status:</strong>
+              <p>
+                <span class="badge" [ngClass]="getStatusBadgeClass(selectedOrder.status)">
+                  {{ getStatusText(selectedOrder.status) }}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Uporabnik:</strong>
+              <p>{{ selectedOrder.user?.username || 'N/A' }}</p>
+            </div>
+            <div class="col-md-6">
+              <strong>Email:</strong>
+              <p>{{ selectedOrder.user?.email || 'N/A' }}</p>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-12">
+              <strong>Koncert:</strong>
+              <p>{{ selectedOrder.concert?.title || 'Izbrisan koncert' }}</p>
+              @if (selectedOrder.concert?.date) {
+                <small class="text-muted"
+                  >Datum: {{ selectedOrder.concert.date | dateFormat }}</small
+                >
+              }
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <strong>Količina:</strong>
+              <p>{{ selectedOrder.quantity }}</p>
+            </div>
+            <div class="col-md-4">
+              <strong>Cena na enoto:</strong>
+              <p>€{{ selectedOrder.unitAmount / 100 | priceFormat }}</p>
+            </div>
+            <div class="col-md-4">
+              <strong>Skupna cena:</strong>
+              <p>€{{ getTotalPrice(selectedOrder) | priceFormat }}</p>
+            </div>
+          </div>
+
+          @if (selectedOrder.transportOptionId) {
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <strong>Prevoz vključen:</strong>
+                <p>Da (€{{ selectedOrder.transportUnitAmount / 100 | priceFormat }} na osebo)</p>
+              </div>
+            </div>
+          }
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Datum naročila:</strong>
+              <p>{{ selectedOrder.createdAt | dateFormat }}</p>
+            </div>
+            @if (selectedOrder.paidAt) {
+              <div class="col-md-6">
+                <strong>Datum plačila:</strong>
+                <p>{{ selectedOrder.paidAt | dateFormat }}</p>
+              </div>
+            }
+          </div>
+
+          @if (selectedOrder.stripeSessionId) {
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <strong>Stripe Session ID:</strong>
+                <p class="font-monospace small">{{ selectedOrder.stripeSessionId }}</p>
+              </div>
+            </div>
+          }
+
+          @if (selectedOrder.stripePaymentIntentId) {
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <strong>Stripe Payment Intent ID:</strong>
+                <p class="font-monospace small">{{ selectedOrder.stripePaymentIntentId }}</p>
+              </div>
+            </div>
+          }
+
+          @if (selectedOrder.expiresAt) {
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <strong>Poteče:</strong>
+                <p>{{ selectedOrder.expiresAt | dateFormat }}</p>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Zapri</button>
+          @if (selectedOrder.status === 'pending') {
+            <button
+              type="button"
+              class="btn btn-success"
+              (click)="updateOrderStatus(selectedOrder._id, 'paid'); closeModal()"
+            >
+              Označi kot plačano
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

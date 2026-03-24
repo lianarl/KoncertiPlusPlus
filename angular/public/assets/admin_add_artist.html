@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <title>Koncerti - Improved - Admin - dodaj izvajalca</title>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100 bg-light">
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg bg-light shadow-sm fixed-top">
+      <div class="container text-center">
+        <a class="navbar-brand fw-bold text-primary mx-auto" href="index.html">
+          Koncerti.net - Improved
+        </a>
+        <a href="admin_dashboard.html" class="btn btn-outline-primary btn-sm">Nazaj na dashboard</a>
+      </div>
+    </header>
+
+    <main class="container flex-grow-1 mt-5 mb-5">
+      <div class="card border-0 shadow-sm p-4">
+        <h2 class="fw-bold mb-4 text-center">Dodaj novega izvajalca</h2>
+
+        <form id="addArtistForm" novalidate>
+          <div class="mb-3">
+            <label for="artistName" class="form-label">Ime izvajalca</label>
+            <input
+              type="text"
+              id="artistName"
+              class="form-control"
+              placeholder="Npr. Louis Tomlinson"
+              required
+            />
+          </div>
+
+          <!--<div class="mb-3">
+            <label for="artistGenre" class="form-label">Žanr</label>
+            <input type="text" id="artistGenre" class="form-control" placeholder="Pop, Rock, Jazz ..." required />
+          </div>-->
+
+          <div class="mb-3">
+            <label for="artistImage" class="form-label">Slika izvajalca</label>
+            <input type="file" id="artistImage" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="admin_artist_list.html" class="btn btn-primary px-4">Shrani izvajalca</a>
+            <button type="reset" class="btn btn-outline-secondary ms-2">Počisti</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center py-3 border-top">
+      <p class="small text-muted mb-0">&copy; 2025 Koncerti.net - Improved — Administracija</p>
+    </footer>
+
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

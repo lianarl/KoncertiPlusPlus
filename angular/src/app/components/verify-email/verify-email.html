@@ -1,0 +1,50 @@
+<app-minimal-layout>
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center pt-5 min-vh-100">
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Potrditev emaila</h2>
+
+            <!-- Loading state -->
+            @if (isVerifying) {
+              <div class="text-center py-5">
+                <div class="spinner-border text-primary mb-3" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted">Preverjam email...</p>
+              </div>
+            }
+
+            <!-- Error sporočilo -->
+            @if (errorMessage) {
+              <div class="alert alert-danger" role="alert">
+                <strong>Napaka:</strong> {{ errorMessage }}
+              </div>
+
+              <div class="text-center mt-3">
+                <p>Token je morda potekel.</p>
+                <a routerLink="/login" class="btn btn-outline-primary me-2"> Pojdi na prijavo </a>
+                <a routerLink="/register" class="btn btn-outline-secondary"> Registriraj se </a>
+              </div>
+            }
+
+            <!-- Success sporočilo -->
+            @if (successMessage) {
+              <div class="alert alert-success" role="alert">
+                <strong>Uspeh:</strong> {{ successMessage }}
+                <div class="mt-2">
+                  <small>Preusmeritev na prijavo čez 3 sekunde...</small>
+                </div>
+              </div>
+
+              <div class="text-center mt-3">
+                <a routerLink="/login" class="btn btn-primary"> Pojdi na prijavo </a>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</app-minimal-layout>

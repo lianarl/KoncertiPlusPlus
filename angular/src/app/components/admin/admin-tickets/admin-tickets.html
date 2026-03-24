@@ -1,0 +1,115 @@
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Main Content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <h2 class="fw-bold mb-4 mt-3">Pregled prodanih vstopnic</h2>
+
+      <div class="card border-0 shadow-sm mb-5">
+        <div
+          class="card-header bg-white fw-semibold d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center"
+        >
+          <div class="flex-grow-1 text-start">
+            <span>Seznam vstopnic</span>
+          </div>
+
+          <div class="flex-grow-1 d-flex justify-content-center">
+            <div class="input-bar input-group input-group-sm">
+              <input
+                type="text"
+                [(ngModel)]="searchQuery"
+                (keyup.enter)="searchTickets()"
+                class="form-control"
+                placeholder="Išči kupca ali koncert..."
+              />
+              <button class="btn btn-outline-secondary" (click)="clearSearch()">✖</button>
+            </div>
+          </div>
+        </div>
+
+        @if (loading) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-primary">
+              <span class="visually-hidden">Nalagam...</span>
+            </div>
+          </div>
+        }
+
+        @if (!loading) {
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Kupec</th>
+                  <th>Email</th>
+                  <th>Koncert</th>
+                  <th>Datum koncerta</th>
+                  <th>Količina</th>
+                  <th>Skupna cena</th>
+                  <th>Način plačila</th>
+                  <th>Datum nakupa</th>
+                  <th>Status</th>
+                  <th>Akcije</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (tickets.length === 0) {
+                  <tr>
+                    <td colspan="10" class="text-center text-muted py-4">Ni vstopnic za prikaz</td>
+                  </tr>
+                }
+                @for (ticket of tickets; track ticket._id) {
+                  <tr>
+                    <td>{{ ticket.user?.username || 'N/A' }}</td>
+                    <td>{{ ticket.user?.email || 'N/A' }}</td>
+                    <td>{{ ticket.concert?.title || 'Izbrisan koncert' }}</td>
+                    <td>{{ ticket.concert?.date | dateFormat }}</td>
+                    <td>{{ ticket.quantity }}</td>
+                    <td>€{{ ticket.totalPrice | priceFormat }}</td>
+                    <td>{{ ticket.paymentDetails?.paymentMethod || 'N/A' }}</td>
+                    <td>{{ ticket.paymentDetails?.purchaseDate | dateFormat }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusBadgeClass(ticket.status)">
+                        {{ getStatusText(ticket.status) }}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        class="btn btn-outline-danger btn-sm"
+                        (click)="refundTicket(ticket._id)"
+                        [disabled]="
+                          ticket.status === 'refunded' ||
+                          ticket.status === 'cancelled' ||
+                          ticket.status === 'used'
+                        "
+                      >
+                        {{
+                          ticket.status === 'refunded'
+                            ? 'Povrnjena'
+                            : ticket.status === 'cancelled'
+                              ? 'Preklicana'
+                              : 'Povrni'
+                        }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <app-admin-pagination
+            [currentPage]="currentPage"
+            [totalPages]="totalPages"
+            [totalItems]="totalTickets"
+            [itemLabel]="'vstopnic'"
+            [ariaLabel]="'Strani vstopnic'"
+            (pageChange)="goToPage($event)"
+          />
+        }
+      </div>
+    </section>
+  </div>
+</main>

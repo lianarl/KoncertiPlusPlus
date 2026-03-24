@@ -1,0 +1,101 @@
+<!-- MAIN CONTENT -->
+<main class="flex-grow-1 py-5 min-vh-100">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-primary">Kontaktiraj nas</h1>
+      <p class="text-muted lead">
+        Imaš vprašanje glede koncerta, plačila? Pošlji nam sporočilo in odgovorili ti bomo v
+        najkrajšem možnem času.
+      </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <form (ngSubmit)="submitForm()" #contactForm="ngForm" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label">Ime in priimek</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  name="name"
+                  [(ngModel)]="name"
+                  required
+                  placeholder="Janez Novak"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">E-pošta</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  required
+                  placeholder="janez.novak&#64;email.com"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="subject" class="form-label">Zadeva</label>
+                <select
+                  id="subject"
+                  name="subject"
+                  class="form-select"
+                  [(ngModel)]="subject"
+                  required
+                >
+                  <option value="">Izberi temo...</option>
+                  <option value="ticket">Težava pri nakupu vstopnice</option>
+                  <option value="account">Težave s prijavo</option>
+                  <option value="ai">AI priporočila</option>
+                  <option value="other">Drugo</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="message" class="form-label">Sporočilo</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  [(ngModel)]="message"
+                  required
+                  placeholder="Opiši svojo težavo ali vprašanje..."
+                ></textarea>
+              </div>
+
+              @if (success) {
+                <div class="alert alert-success">Sporočilo je bilo uspešno poslano!</div>
+              }
+              @if (error) {
+                <div class="alert alert-danger">{{ error }}</div>
+              }
+
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4 w-100" [disabled]="loading">
+                  {{ loading ? 'Pošiljam...' : 'Pošlji sporočilo' }}
+                </button>
+              </div>
+            </form>
+            <button class="btn btn-primary my-3" (click)="goBack()">Nazaj</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 text-muted small">
+      <p>
+        Ali nas želiš kontaktirati neposredno?
+        <a href="mailto:onboarding@koncerti.live" class="text-primary fw-semibold"
+          >onboarding&#64;koncerti.live</a
+        >
+      </p>
+    </div>
+  </div>
+</main>

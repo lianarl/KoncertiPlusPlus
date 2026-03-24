@@ -1,0 +1,206 @@
+<app-minimal-layout>
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center pt-5 min-vh-100">
+    <div class="container mt-5 mb-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Registracija</h2>
+
+            <!-- Error sporočilo -->
+            @if (errorMessage) {
+              <div class="alert alert-danger" role="alert">
+                <strong>Napaka:</strong> {{ errorMessage }}
+              </div>
+            }
+
+            <!-- Success sporočilo -->
+            @if (successMessage) {
+              <div class="alert alert-success" role="alert">
+                <strong>Uspeh:</strong> {{ successMessage }}
+                <div class="mt-2">
+                  <small>Preusmeritev na prijavo čez 3 sekunde...</small>
+                </div>
+              </div>
+            }
+
+            <form
+              (submit)="submitForm($event)"
+              autocomplete="off"
+              novalidate
+              [class.form-disabled]="isSubmitting"
+            >
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">E-mail naslov *</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  [disabled]="isSubmitting"
+                  [(ngModel)]="email"
+                  name="email"
+                  placeholder="Vnesi e-mail..."
+                  required
+                />
+              </div>
+
+              <!-- Username -->
+              <div class="mb-3">
+                <label for="username" class="form-label">Uporabniško ime *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  [(ngModel)]="username"
+                  name="username"
+                  [disabled]="isSubmitting"
+                  placeholder="janez_novak"
+                  required
+                />
+                <small class="text-muted">Samo črke, številke in podčrtaj (_)</small>
+              </div>
+
+              <!-- Ime in Priimek (v isti vrstici) -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="firstName" class="form-label">Ime *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="firstName"
+                    [(ngModel)]="firstName"
+                    name="firstName"
+                    [disabled]="isSubmitting"
+                    placeholder="Janez"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="lastName" class="form-label">Priimek *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="lastName"
+                    [(ngModel)]="lastName"
+                    name="lastName"
+                    [disabled]="isSubmitting"
+                    placeholder="Novak"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Geslo -->
+              <div class="mb-3">
+                <label for="password" class="form-label">Geslo *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  [(ngModel)]="password"
+                  name="password"
+                  placeholder="••••••"
+                  [disabled]="isSubmitting"
+                  required
+                />
+                <small class="text-muted">Vsaj 8 znakov</small>
+              </div>
+
+              <!-- Potrdi geslo -->
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Potrdi geslo *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  [(ngModel)]="confirmPassword"
+                  name="confirmPassword"
+                  placeholder="••••••"
+                  [disabled]="isSubmitting"
+                  required
+                />
+              </div>
+
+              <!-- Blockchain Wallet (opcijsko) -->
+              <div class="mb-3">
+                <label for="walletAddress" class="form-label">Blockchain Wallet</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="walletAddress"
+                  [(ngModel)]="walletAddress"
+                  name="walletAddress"
+                  [disabled]="isSubmitting"
+                  placeholder="0x..."
+                />
+                <small class="text-muted">Opcijsko - lahko dodate kasneje</small>
+              </div>
+
+              <!-- Notifications (checkboxes) -->
+              <div class="mb-3">
+                <label class="form-label d-block">Obvestila po e-pošti</label>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="notifyConcerts"
+                    [(ngModel)]="notifications.concerts"
+                    [disabled]="isSubmitting"
+                    name="notifyConcerts"
+                  />
+                  <label class="form-check-label" for="notifyConcerts"> Novi koncerti </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="notifyArtists"
+                    [(ngModel)]="notifications.artists"
+                    [disabled]="isSubmitting"
+                    name="notifyArtists"
+                  />
+                  <label class="form-check-label" for="notifyArtists">
+                    Priljubljeni izvajalci
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="notifyPromotions"
+                    [(ngModel)]="notifications.promotions"
+                    [disabled]="isSubmitting"
+                    name="notifyPromotions"
+                  />
+                  <label class="form-check-label" for="notifyPromotions"> Promocije </label>
+                </div>
+              </div>
+
+              <!-- Gumb za registracijo -->
+              <button
+                type="submit"
+                class="btn btn-primary w-100"
+                [disabled]="
+                  !email || !username || !password || !confirmPassword || !firstName || !lastName
+                "
+              >
+                {{
+                  isSubmitting
+                    ? successMessage
+                      ? 'Preusmeritev...'
+                      : 'Registracija v teku...'
+                    : 'Registriraj se'
+                }}
+              </button>
+            </form>
+
+            <!-- Dodatne povezave -->
+            <div class="extra-links text-center mt-3">
+              Že imate račun? <a routerLink="/login">Prijavite se</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</app-minimal-layout>

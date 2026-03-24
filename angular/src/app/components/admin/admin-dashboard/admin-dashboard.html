@@ -1,0 +1,267 @@
+<!-- MAIN -->
+<main class="container-fluid mt-5 min-vh-100">
+  <div class="row">
+    <!-- Sidebar -->
+    <app-admin-sidebar />
+
+    <!-- Dashboard content -->
+    <section class="col-md-9 col-lg-10 px-4">
+      <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+        <h2 class="fw-bold mb-0">Pregled prodaje in koncertov</h2>
+        <button
+          class="btn btn-outline-primary btn-sm"
+          (click)="loadAnalytics()"
+          [disabled]="loading"
+        >
+          🔄 Osveži podatke
+        </button>
+      </div>
+
+      <!-- Loading state -->
+      @if (loading) {
+        <div class="text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Nalaganje...</span>
+          </div>
+          <p class="mt-2">Nalagam analytics podatke...</p>
+        </div>
+      }
+
+      <!-- Error state -->
+      @if (error && !loading) {
+        <div class="alert alert-warning" role="alert">
+          {{ error }}
+        </div>
+      }
+
+      <!-- KPI cards -->
+      @if (analytics && !loading) {
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card text-center border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="text-muted mb-1">Skupna prodaja</h6>
+                <h3 class="fw-bold">{{ analytics.revenue | priceFormat }}</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card text-center border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="text-muted mb-1">Aktivni koncerti</h6>
+                <h3 class="fw-bold">{{ analytics.activeConcerts | numberFormat }}</h3>
+                <small class="text-muted">/ {{ analytics.totalConcerts }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card text-center border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="text-muted mb-1">Prodane vstopnice</h6>
+                <h3 class="fw-bold">{{ analytics.ticketsSold | numberFormat }}</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card text-center border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="text-muted mb-1">Aktivni uporabniki</h6>
+                <h3 class="fw-bold">{{ analytics.activeUsers | numberFormat }}</h3>
+                <small class="text-muted">/ {{ analytics.totalUsers }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Additional KPI -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card text-center border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="text-muted mb-1">Skupaj izvajalcev</h6>
+                <h3 class="fw-bold">{{ analytics.totalArtists | numberFormat }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Blockchain Contract Balance & Withdraw -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div
+          class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center"
+        >
+          <span>Smart Contract Balance</span>
+          <button
+            class="btn btn-sm btn-outline-primary"
+            (click)="loadContractBalance()"
+            [disabled]="loadingBalance"
+          >
+            🔄 Osveži
+          </button>
+        </div>
+        <div class="card-body">
+          @if (loadingBalance) {
+            <div class="text-center py-3">
+              <div class="spinner-border spinner-border-sm text-primary" role="status">
+                <span class="visually-hidden">Nalaganje...</span>
+              </div>
+            </div>
+          }
+          @if (contractBalance && !loadingBalance) {
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <div class="mb-2">
+                  <strong>Contract Address:</strong>
+                  <code class="ms-2">{{ contractBalance.contractAddress }}</code>
+                </div>
+                <div class="mb-2">
+                  <strong>Balance:</strong>
+                  <span class="ms-2 fs-4 text-primary">{{ contractBalance.balanceEth }} ETH</span>
+                  <span class="ms-2 text-muted">(≈ {{ contractBalance.balanceEur }}€)</span>
+                </div>
+                <div class="alert alert-info mt-3 mb-0 py-2">
+                  <small>
+                    <strong>Pomembno:</strong> Za withdraw morate imeti MetaMask povezan z
+                    <strong>owner wallet</strong> (Account #0: 0xf39F...2266). Preverite v profilu.
+                  </small>
+                </div>
+              </div>
+              <div class="col-md-4 text-end">
+                @if (withdrawSuccess) {
+                  <div class="alert alert-success p-2 mb-2">{{ withdrawSuccess }}</div>
+                }
+                @if (withdrawError) {
+                  <div class="alert alert-danger p-2 mb-2">{{ withdrawError }}</div>
+                }
+                <button
+                  class="btn btn-success"
+                  (click)="withdrawFunds()"
+                  [disabled]="withdrawing || contractBalance.balanceEth === '0.000000'"
+                >
+                  @if (withdrawing) {
+                    <span
+                      class="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true"
+                    ></span>
+                    Withdrawing...
+                  }
+                  @if (!withdrawing) {
+                    Withdraw Funds
+                  }
+                </button>
+              </div>
+            </div>
+          }
+          @if (!contractBalance && !loadingBalance) {
+            <p class="text-muted mb-0">Ni podatkov o contractu</p>
+          }
+        </div>
+      </div>
+
+      <!-- Chart - NG2-Charts Visualization -->
+      @if (analytics && !loading) {
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white fw-semibold">
+            Prodaja po mesecih (NG2-Charts) - hardcoded-seed.js naredi analytics za 12 mesecev
+            zaradi lepšega prikaza grafa, drugače bi bil graf precej prazen.
+          </div>
+          <div class="card-body" style="height: 400px">
+            <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" type="line">
+            </canvas>
+          </div>
+        </div>
+      }
+
+      <!-- Top izvajalci in koncerti -->
+      @if (analytics && !loading) {
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white fw-semibold">Top 5 izvajalcev</div>
+              <div class="card-body">
+                @if (analytics.topArtists.length > 0) {
+                  <div>
+                    @for (artist of analytics.topArtists; track artist.name) {
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>{{ artist.name }}</span>
+                        <span class="badge bg-primary"
+                          >{{ artist.count | numberFormat }} prodaj</span
+                        >
+                      </div>
+                    }
+                  </div>
+                }
+                @if (analytics.topArtists.length === 0) {
+                  <p class="text-muted mb-0">Ni podatkov</p>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white fw-semibold">Top 5 koncertov</div>
+              <div class="card-body">
+                @if (analytics.topConcerts.length > 0) {
+                  <div>
+                    @for (concert of analytics.topConcerts; track concert.name) {
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>{{ concert.name }}</span>
+                        <span class="badge bg-success"
+                          >{{ concert.count | numberFormat }} vstopnic</span
+                        >
+                      </div>
+                    }
+                  </div>
+                }
+                @if (analytics.topConcerts.length === 0) {
+                  <p class="text-muted mb-0">Ni podatkov</p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Hitre povezave -->
+      <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-white fw-semibold">Hitre povezave</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <a routerLink="/admin/concerts" class="btn btn-outline-primary w-100">
+                🎤 Upravljaj koncerte
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/admin/artists" class="btn btn-outline-primary w-100">
+                🏟️ Upravljaj izvajalce
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/admin/tickets" class="btn btn-outline-primary w-100">
+                🎟️ Pregled vstopnic
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/admin/orders" class="btn btn-outline-primary w-100">
+                🛒 Pregled nakupov
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/admin/users" class="btn btn-outline-primary w-100">
+                👥 Upravljaj uporabnike
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a routerLink="/admin/contacts" class="btn btn-outline-primary w-100">
+                ✉️ Kontaktni obrazci
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
